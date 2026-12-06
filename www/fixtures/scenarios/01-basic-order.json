@@ -1,0 +1,48 @@
+{
+  "id": "01-basic-order",
+  "title": "1. Compra Determinística Simples",
+  "subtitle": "Portaria ($0) → Salão (Orçamento) → Escrow HLC → Entrega",
+  "service_id": "svc-market-digest",
+  "cost_hlc": 15.0,
+  "requires_hitl": false,
+  "events": [
+    {
+      "type": "citizen_entered",
+      "stage": "Portaria",
+      "detail": "Passaporte validado para vespera-www-showcase (custo $0)."
+    },
+    {
+      "type": "front_desk_intake",
+      "stage": "Salão",
+      "detail": "Recepcionista validou parâmetros e fechou orçamento: 15.0 HLC."
+    },
+    {
+      "type": "order_started",
+      "stage": "Escrow",
+      "detail": "15.0 HLC travados em locked_hlc_atomic (Ordem #ORD-WWW-101)."
+    },
+    {
+      "type": "item_complete",
+      "stage": "Execução",
+      "detail": "Serviço svc-market-digest concluído dentro do contrato I/O."
+    },
+    {
+      "type": "order_complete",
+      "stage": "Portas de Saída",
+      "detail": "Escrow liquidado. Artefato disponível para download seguro."
+    }
+  ],
+  "result": {
+    "order_id": "ORD-WWW-101",
+    "status": "completed",
+    "hlc_settled": 15.0,
+    "artifact_preview": {
+      "title": "Resumo Público de Mercado (Exemplo)",
+      "highlights": [
+        "3 sinais públicos consolidados no formato padrão",
+        "Entrega validada pelo controle de qualidade da Prefeitura"
+      ],
+      "download_path": "/api/v1/orders/ORD-WWW-101/artifacts/art-01/download"
+    }
+  }
+}

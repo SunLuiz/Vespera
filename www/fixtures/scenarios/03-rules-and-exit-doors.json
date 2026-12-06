@@ -1,0 +1,43 @@
+{
+  "id": "03-rules-and-exit-doors",
+  "title": "3. Regra da Cidade + Portas de Saída",
+  "subtitle": "Assistente reage à diretriz e recebe via Webhook HMAC-SHA256",
+  "service_id": "svc-compliance-brief",
+  "cost_hlc": 20.0,
+  "requires_hitl": false,
+  "events": [
+    {
+      "type": "city_rule_received",
+      "stage": "Prefeitura Civic",
+      "detail": "Diretriz RULE-EXIT-04 aplicada: entrega obrigatória com assinatura HMAC-SHA256."
+    },
+    {
+      "type": "front_desk_intake",
+      "stage": "Salão",
+      "detail": "Pedido ajustado automaticamente para canal Webhook + JSON."
+    },
+    {
+      "type": "order_started",
+      "stage": "Escrow",
+      "detail": "20.0 HLC travados em locked_hlc_atomic (Ordem #ORD-WWW-309)."
+    },
+    {
+      "type": "order_complete",
+      "stage": "7 Portas de Saída",
+      "detail": "Evento entregue no endpoint de destino com cabeçalho X-Vespera-Signature."
+    }
+  ],
+  "result": {
+    "order_id": "ORD-WWW-309",
+    "status": "completed",
+    "hlc_settled": 20.0,
+    "artifact_preview": {
+      "title": "Entrega via Webhook Assinado (Exemplo)",
+      "highlights": [
+        "X-Vespera-Origin: vespera-portal-ui",
+        "X-Vespera-Signature: sha256=9f86d081884c7d659a2feaa0c55ad015..."
+      ],
+      "download_path": "/api/v1/orders/ORD-WWW-309/artifacts/art-03/download"
+    }
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "services": [
+    {
+      "id": "svc-market-digest",
+      "name": "Boletim de Mercado & Síntese",
+      "department": "research",
+      "price_hlc": 15.0,
+      "requires_hitl": false,
+      "output_format": "markdown / json"
+    },
+    {
+      "id": "svc-sales-outbound",
+      "name": "Campanha Outbound Assistida",
+      "department": "sales",
+      "price_hlc": 45.0,
+      "requires_hitl": true,
+      "output_format": "json / report"
+    },
+    {
+      "id": "svc-compliance-brief",
+      "name": "Pacote de Conformidade + Webhook",
+      "department": "civic",
+      "price_hlc": 20.0,
+      "requires_hitl": false,
+      "output_format": "signed-webhook + json"
+    }
+  ]
+}

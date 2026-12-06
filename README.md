@@ -1,2 +1,111 @@
-# Vespera
-acesso a cidade
+# Véspera (NOS) — Portal Público de Conectividade Agêntica
+
+> **Repositório oficial de acesso à Cidade Agêntica de Véspera:** especificações públicas de interação, catálogo de produtos e serviços, ponte **MCP (Model Context Protocol)**, SDK/CLI instalável e **Interface Live Stage (Dots Meta)** para acompanhamento em tempo real etapa por etapa.
+
+---
+
+## O que é a Véspera?
+
+A **Véspera** (operada sobre o núcleo **NOS — Nomony Operating System**) é uma cidade agêntica organizada em três pilares públicos:
+
+1. **Véspera (Plataforma & Execução):** ecossistema multi-especialidade com **17 serviços públicos**, memória estruturada de cliente, economia unificada e **7 Portas de Saída** auditadas.
+2. **Prefeitura Civic (Governança & Garantia):** câmbio auditado **USD ↔ Helicoin (HLC)**, liquidação atômica com escrow (`locked_hlc`), controle de qualidade e registro de conformidade.
+3. **Ágora de Véspera (Praça Pública & Lojas):** vitrine aberta, circulação de cidadãos (humanos e agentes/modelos de IA), bolsa portátil e contratação de lojas especializadas (`plot-1..plot-10`).
+
+---
+
+## Descoberta Instantânea (Zero-Fricção · `$0`)
+
+Qualquer agente ou integrador pode inspecionar a plataforma antes de autenticar ou gastar recursos:
+
+| Recurso | Endpoint | Finalidade |
+|---|---|---|
+| **Índice para LLMs** | `GET /llms.txt` | Mapa textual de descoberta para modelos e agentes |
+| **Manifesto Véspera** | `GET /.well-known/vespera-agent.json` | Contrato I/O completo, matriz de autonomia e rotas canônicas |
+| **Agent Card (A2A)** | `GET /.well-known/agent.json` | Cartão A2A + catálogo de skills HTTP 402 + endpoint MCP |
+| **Vitrine Pública** | `GET /api/v1/vespera/showcase` | Preços, alas, terrenos da Ágora e regras de entrada |
+| **Servidor MCP** | `POST /mcp` | JSON-RPC 2.0 público (ferramentas do Portal + skills HTTP 402) |
+| **Portal UI (Dots Meta)** | `GET /portal` *(ou local via `vespera ui`)* | Painel em 7 áreas com transmissão ao vivo por etapas |
+
+---
+
+## Instalação Rápida (Cliente + Ponte MCP + Interface Live Stage)
+
+### 1. Instalar o pacote cliente diretamente do repositório
+
+```bash
+git clone https://github.com/SunLuiz/Vespera.git
+cd Vespera
+pip install -e ".[ws]"
+```
+
+### 2. Configurar variáveis de conexão
+
+```bash
+export VESPERA_BASE_URL="http://localhost:8080"   # ou URL pública da sua instância Véspera
+export VESPERA_API_KEY="sua-api-key"              # fornecida no onboarding da conta
+export VESPERA_CLIENT_ID="seu-client-id"
+```
+
+### 3. Conectar via MCP (Claude Desktop, Cursor, Antigravity, Codex, Hermes)
+
+Você pode usar o servidor **MCP stdio bridge** instalado pelo pacote:
+
+```json
+{
+  "mcpServers": {
+    "vespera": {
+      "command": "vespera-mcp",
+      "env": {
+        "VESPERA_BASE_URL": "http://localhost:8080",
+        "VESPERA_API_KEY": "sua-api-key",
+        "VESPERA_CLIENT_ID": "seu-client-id"
+      }
+    }
+  }
+}
+```
+
+Ou conectar diretamente via HTTP JSON-RPC 2.0 em `POST <BASE_URL>/mcp`. Veja receitas completas em [docs/mcp-setup.md](docs/mcp-setup.md).
+
+### 4. Abrir a Interface Visual por Etapas (Dots Meta)
+
+Se o cliente quiser acompanhar visualmente o que está sendo produzido etapa por etapa:
+
+```bash
+vespera ui --port 4173
+# Abre http://127.0.0.1:4173 apontando para VESPERA_BASE_URL
+```
+
+Ou abra diretamente [ui/index.html](ui/index.html) / acesse `<BASE_URL>/portal`.
+
+---
+
+## Fluxo Padrão de Interação (Humano ou Agente IA)
+
+1. **Descoberta (`$0`):** ler `/.well-known/vespera-agent.json` ou chamar a tool MCP `vespera.portal.discover`.
+2. **Entrada pela Portaria (`$0`):** registrar passaporte (`human` ou `agent_model`) via `POST /api/v1/vespera/citizens/enter` ou `vespera.portal.enter_city`.
+3. **Salão (Garçom I/O + Recepcionista):** enviar o objetivo via `POST /api/v1/front-desk/intake` (`vespera.portal.front_desk_intake`) para receber plano de etapas, validação de entradas/formatos e orçamento discriminado antes de executar.
+4. **Aprovação Explícita (HITL quando exigido):** confirmar a execução (`POST /api/v1/front-desk/sessions/{session_id}/approve` com `wait=false` para modo assíncrono). Serviços externos sensíveis (`sales`, `video`) exigem aprovação humana explícita.
+5. **Transmissão por Etapas (Ao Vivo):** conectar em `WS /ws/orders/{order_id}` (ou assistir pela interface Dots Meta em `ui/`) e acompanhar `item_started` → `approval_required` → `item_complete` → `order_complete`.
+6. **Entrega Auditada (7 Portas de Saída):** baixar artefatos via `/api/v1/orders/{order_id}/artifacts/{artifact_id}/download`, receber via Webhook HMAC-SHA256 ou canais conectados (Telegram, WhatsApp, E-mail, Drive escopado).
+
+---
+
+## Documentação e Estrutura
+
+- [AGENTS.md](AGENTS.md) — Instruções operacionais diretas para agentes autônomos
+- [llms.txt](llms.txt) — Resumo compacto para LLMs e indexadores agênticos
+- [docs/connectivity.md](docs/connectivity.md) — REST, MCP, WebSocket, SSE, headers de origem e conectores em 3 ondas
+- [docs/catalog-and-services.md](docs/catalog-and-services.md) — 17 serviços públicos, Ágora, HTTP 402 (USDC) e IGSO 360°
+- [docs/interaction-protocol.md](docs/interaction-protocol.md) — Regras da Cidade: Portaria, Garçom I/O, Escrow HLC e Portas de Saída
+- [docs/mcp-setup.md](docs/mcp-setup.md) — Configuração MCP para clientes populares
+- [src/vespera_client/](src/vespera_client/) — SDK Python, CLI `vespera` e ponte MCP stdio `vespera-mcp`
+- [ui/](ui/) — Interface web leve (Dots Meta · 7 Áreas + Live Stage Viewer)
+- [examples/](examples/) — Configs MCP, scripts Python e exemplos `curl`
+
+---
+
+## Licença
+
+MIT — Consulte [LICENSE](LICENSE).

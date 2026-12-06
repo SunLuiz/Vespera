@@ -1,0 +1,30 @@
+#!/usr/bin/env sh
+# Egress Guard pre-commit hook para impedir arquivos de runtime e credenciais no repositório público.
+set -e
+
+REPO_ROOT="$(git rev-parse --show-toplevel)"
+PARENT_AUDIT="$REPO_ROOT/../scripts/audit_public_vespera.py"
+
+if [ -f "$PARENT_AUDIT" ]; then
+  python "$PARENT_AUDIT" >/dev/null
+fi
+
+python - "$REPO_ROOT" <<'PY'
+import re, sys
+from pathlib import Path
+
+root = Path(sys.argv[1])
+secret_rx = re.compile(r"(?:sk-[A-Za-z0-9]{20,}|ghp_[A-Za-z0-9]{20,}|BEGIN (?:RSA|EC|OPENSSH) PRIVATE KEY)")
+for p in root.rglob("*"):
+    if any(part in {".git", "__pycache__", ".pytest_cache", ".venv"} for part in p.parts):
+        continue
+    if p.is_file():
+        if p.name in {".env", ".env.local", ".env.prod"} or p.suffix in {".db", ".sqlite", ".sqlite3", ".pem", ".key"}:
+            print(f"[Egress Guard] Arquivo proibido em repo público: {p.relative_to(root)}")
+            sys.exit(1)
+        txt = p.read_text(encoding="utf-8", errors="ignore")
+        m = secret_rx.search(txt)
+        if m:
+            print(f"[Egress Guard] Possível credencial detectada em {p.relative_to(root)}")
+            sys.exit(1)
+PY

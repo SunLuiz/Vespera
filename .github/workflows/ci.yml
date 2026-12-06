@@ -1,0 +1,26 @@
+name: Vespera Public Portal CI
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install package and test dependencies
+        run: pip install -e ".[ws,dev]"
+      - name: Run unit tests
+        run: pytest -q tests/
+      - name: Check for forbidden files
+        run: |
+          if find . -maxdepth 3 \( -name ".env*" -o -name "*.db" -o -name "*.sqlite*" \) | grep -q .; then
+            echo "Forbidden runtime or secret file found!"
+            exit 1
+          fi

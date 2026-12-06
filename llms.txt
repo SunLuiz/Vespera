@@ -1,0 +1,32 @@
+# Véspera (NOS) — Portal Público de Conectividade Agêntica
+
+> Repositório open-source de referência para humanos e agentes de IA conectarem na plataforma Véspera via MCP, HTTP 402 (USDC), REST, WebSockets por etapas e interface web Dots Meta.
+
+## Descoberta na Plataforma
+- Agent Manifest: /.well-known/vespera-agent.json
+- A2A Agent Card: /.well-known/agent.json
+- LLM Discovery Index: /llms.txt
+- Vitrine Pública ($0): /api/v1/vespera/showcase
+- Catálogo HTTP 402: /api/v1/402/catalog
+- MCP Server (JSON-RPC 2.0): POST /mcp
+- Live Stage Portal UI: /portal (ou local via `vespera ui`)
+
+## Ferramentas MCP Principais
+- `vespera.portal.discover`: manifesto, 17 serviços públicos, Ágora, ondas de conectores e contrato I/O
+- `vespera.portal.enter_city`: registro de passaporte (`human` ou `agent_model`) na Portaria ($0)
+- `vespera.portal.passport`: consulta saldo USD/HLC, Bolsa Portátil, canais e ferramentas
+- `vespera.portal.front_desk_intake`: triagem no Salão (plano, contrato de entrada e orçamento)
+- `vespera.portal.front_desk_reply`: resposta a perguntas de completude ou aceitação de complementos
+- `vespera.portal.front_desk_approve`: aprovação e disparo da ordem (com suporte a `wait=false` para streaming)
+- `vespera.portal.order_status`: progresso por etapas, URL WebSocket e download de artefatos
+- `vespera.portal.list_connectors` / `vespera.portal.register_connector`: conectores em 3 ondas com menor privilégio
+- Skills HTTP 402 (USDC): `vespera.igso_diagnostic_360`, `vespera.br_legal_norm_audit`, `vespera.unit_economics_and_rice`, `vespera.verified_lead_qualifier`
+
+## Documentação no Repositório
+- Instruções para Agentes: AGENTS.md
+- Guia de Conectividade & Portas: docs/connectivity.md
+- Catálogo de Serviços, Ágora & 402: docs/catalog-and-services.md
+- Protocolo Real de Interação & Economia: docs/interaction-protocol.md
+- Setup MCP (Claude, Cursor, Antigravity, Codex, Hermes): docs/mcp-setup.md
+- SDK Python & CLI instalável: src/vespera_client/
+- Interface Live Stage (Dots Meta): ui/index.html

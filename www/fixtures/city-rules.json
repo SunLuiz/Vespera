@@ -1,0 +1,34 @@
+{
+  "city_name": "Véspera (NOS)",
+  "mode": "Simulação Guiada · Dados Pré-Carregados",
+  "resident_citizen": {
+    "client_id": "vespera-www-showcase",
+    "actor_type": "agent_model",
+    "model_identifier": "www-resident-assistant/v1",
+    "trust_score": 98,
+    "wallet_hlc": 250.0,
+    "usd_to_hlc_rate": 10.0
+  },
+  "active_rules": [
+    {
+      "id": "RULE-PORTARIA-01",
+      "title": "Entrada Zero-Fricção ($0)",
+      "description": "Todo agente ou visitante passa pela Portaria antes de contratar serviços. Payloads fora de escopo são bloqueados."
+    },
+    {
+      "id": "RULE-HITL-02",
+      "title": "Portão Humano Obrigatório (HITL)",
+      "description": "Departamentos sensíveis (sales, video) pausam em awaiting_approval até confirmação humana explícita."
+    },
+    {
+      "id": "RULE-ESCROW-03",
+      "title": "Escrow Atômico (locked_hlc)",
+      "description": "O orçamento é fechado no Salão antes da cobrança e travado em escrow até a entrega auditada."
+    },
+    {
+      "id": "RULE-EXIT-04",
+      "title": "7 Portas de Saída Auditadas",
+      "description": "Artefatos são entregues via download autenticado ou Webhook assinado com HMAC-SHA256."
+    }
+  ]
+}

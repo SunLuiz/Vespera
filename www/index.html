@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Véspera (NOS) — Vitrine Pública &amp; Assistente Residente</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <main class="container">
+    <header class="hero">
+      <div>
+        <h1>Véspera (NOS) — Portal Público de Conectividade</h1>
+        <p>
+          Exemplo vivo de interface conectada: o próprio site opera como um Cidadão
+          com regras da Cidade, carteira HLC e compras pré-carregadas — sem expor
+          o motor interno.
+        </p>
+      </div>
+      <span id="mode-badge" class="badge">Carregando modo...</span>
+    </header>
+
+    <section class="grid">
+      <article class="card">
+        <h2>Passaporte do Assistente (www)</h2>
+        <div id="passport-box"></div>
+      </article>
+
+      <article class="card">
+        <h2>Boletim da Cidade (Regras Vigentes)</h2>
+        <div id="rules-box"></div>
+      </article>
+    </section>
+
+    <section class="card" style="margin-bottom: 20px;">
+      <h2>Catálogo Público de Exemplo</h2>
+      <div id="catalog-box" class="grid" style="margin-bottom: 0;"></div>
+    </section>
+
+    <section class="card">
+      <h2>Simulação Guiada por Etapas (Live Stage Replay)</h2>
+      <p style="color: var(--muted); margin-top: 0; font-size: 0.9rem;">
+        Escolha um cenário para ver o Assistente Residente do <code>www</code> interagindo
+        com Portaria, Salão, Escrow HLC, Portão Humano (HITL) e Portas de Saída.
+      </p>
+      <div class="scenarios">
+        <button data-scenario="01-basic-order">1. Compra Simples</button>
+        <button data-scenario="02-hitl-approval">2. Portão Humano (HITL)</button>
+        <button data-scenario="03-rules-and-exit-doors">3. Regra + Portas de Saída</button>
+      </div>
+
+      <ul id="timeline" class="timeline"></ul>
+      <div id="hitl-action" class="hidden">
+        <button id="approve-btn" class="approve-btn">Simular Aprovação Humana (HITL)</button>
+      </div>
+
+      <div id="result-box" class="hidden" style="margin-top: 16px;">
+        <h3 style="margin: 0 0 8px; font-size: 0.98rem;">Resultado Público Sanitizado</h3>
+        <pre id="result-json"></pre>
+      </div>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>

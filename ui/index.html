@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Véspera — Portal Dots Meta & Transmissão por Etapas</title>
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Sidebar (Dots Meta 7 Áreas) -->
+    <aside class="sidebar">
+      <div class="brand-block">
+        <div class="brand-dot" aria-hidden="true"></div>
+        <div>
+          <div class="brand-title">Véspera</div>
+          <div class="brand-sub">Portal Dots · Cliente &amp; Agentes</div>
+        </div>
+      </div>
+
+      <nav class="nav-list" aria-label="Áreas do Portal Dots Meta">
+        <button class="nav-btn active" data-view="command" onclick="switchView('command')">
+          <span class="nav-num">01</span>
+          <span>Command Center</span>
+        </button>
+        <button class="nav-btn" data-view="stage" onclick="switchView('stage')">
+          <span class="nav-num">02</span>
+          <span>Live Stage Viewer</span>
+          <span class="nav-badge" id="nav-badge-running">0</span>
+        </button>
+        <button class="nav-btn" data-view="queue" onclick="switchView('queue')">
+          <span class="nav-num">03</span>
+          <span>Activity Queue</span>
+        </button>
+        <button class="nav-btn" data-view="approvals" onclick="switchView('approvals')">
+          <span class="nav-num">04</span>
+          <span>Approval Center</span>
+          <span class="nav-badge warn" id="nav-badge-approvals">0</span>
+        </button>
+        <button class="nav-btn" data-view="catalog" onclick="switchView('catalog')">
+          <span class="nav-num">05</span>
+          <span>Catalog &amp; MCP</span>
+        </button>
+        <button class="nav-btn" data-view="passport" onclick="switchView('passport')">
+          <span class="nav-num">06</span>
+          <span>Passport &amp; Bag</span>
+        </button>
+        <button class="nav-btn" data-view="reports" onclick="switchView('reports')">
+          <span class="nav-num">07</span>
+          <span>Deliverables &amp; Usage</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="conn-pill">
+          <span class="status-dot" id="api-status-dot"></span>
+          <span id="api-status-text">API verificando...</span>
+        </div>
+        <div class="conn-pill">
+          <span class="status-dot" id="ws-status-dot"></span>
+          <span id="ws-status-text">WS em espera</span>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Workspace -->
+    <main class="main-area">
+      <!-- Connection Strip -->
+      <header class="topbar">
+        <div class="conn-form">
+          <label class="field-inline">
+            <span>Plataforma</span>
+            <input id="cfg-base-url" type="url" placeholder="http://localhost:8080" />
+          </label>
+          <label class="field-inline">
+            <span>Client ID</span>
+            <input id="cfg-client-id" type="text" placeholder="meu-agente-01" />
+          </label>
+          <label class="field-inline">
+            <span>API Key</span>
+            <input id="cfg-api-key" type="password" placeholder="X-API-Key (opcional em dev)" />
+          </label>
+          <button class="btn primary" onclick="saveAndReconnect()">Conectar &amp; Sincronizar</button>
+        </div>
+      </header>
+
+      <!-- 4 KPI Cards (Dots Meta Overview) -->
+      <section class="kpi-grid" aria-label="Indicadores principais">
+        <div class="kpi-card">
+          <span class="kpi-label">Serviços &amp; Lojas</span>
+          <strong class="kpi-value cyan" id="kpi-services">17</strong>
+          <span class="kpi-hint" id="kpi-stores-hint">Catálogo público + Ágora</span>
+        </div>
+        <div class="kpi-card">
+          <span class="kpi-label">Etapas em Produção</span>
+          <strong class="kpi-value amber" id="kpi-running">0</strong>
+          <span class="kpi-hint">Ordens ativas em tempo real</span>
+        </div>
+        <div class="kpi-card">
+          <span class="kpi-label">Aguardando Aprovação</span>
+          <strong class="kpi-value warn" id="kpi-approvals">0</strong>
+          <span class="kpi-hint">Confirmação HITL do cliente</span>
+        </div>
+        <div class="kpi-card">
+          <span class="kpi-label">Saldo &amp; Entregas</span>
+          <strong class="kpi-value emerald" id="kpi-balance">$0.00</strong>
+          <span class="kpi-hint" id="kpi-artifacts-hint">0 artefatos · 0.00 HLC</span>
+        </div>
+      </section>
+
+      <!-- View 01: Command Center -->
+      <section id="view-command" class="view-panel active">
+        <div class="split-grid">
+          <div class="panel">
+            <div class="panel-header">
+              <h2>Command Center · Enviar Objetivo ao Salão</h2>
+              <span class="tag">Portaria $0 + Garçom I/O</span>
+            </div>
+            <div class="form-stack">
+              <label>
+                <span>Título da Missão (opcional)</span>
+                <input id="cmd-title" type="text" placeholder="Ex.: Diagnóstico e plano de expansão Q1" />
+              </label>
+              <label>
+                <span>Objetivo / Pedido para a Cidade</span>
+                <textarea id="cmd-intent" rows="4" placeholder="Descreva o objetivo em linguagem natural. Ex.: Pesquisar concorrentes de energia solar e gerar relatório executivo em Markdown."></textarea>
+              </label>
+              <div class="row-2">
+                <label>
+                  <span>Formato de Saída Desejado</span>
+                  <select id="cmd-format">
+                    <option value="auto">Automático (recomendado)</option>
+                    <option value="md">Markdown (.md)</option>
+                    <option value="pdf">PDF (.pdf)</option>
+                    <option value="docx">Word (.docx)</option>
+                    <option value="xlsx">Planilha (.xlsx)</option>
+                    <option value="json">JSON (.json)</option>
+                  </select>
+                </label>
+                <label>
+                  <span>Modo de Abertura</span>
+                  <select id="cmd-mode">
+                    <option value="frontdesk">Via Salão (Triagem + Orçamento antes)</option>
+                    <option value="direct">Ordem Direta Assíncrona (Streaming WS)</option>
+                  </select>
+                </label>
+              </div>
+              <div class="btn-row">
+                <button class="btn primary" onclick="submitCommand()">Enviar Objetivo</button>
+                <button class="btn ghost" onclick="loadAllData()">↻ Atualizar Tudo</button>
+              </div>
+              <div id="cmd-feedback" class="alert-box hidden"></div>
+            </div>
+          </div>
+
+          <div class="panel">
+            <div class="panel-header">
+              <h2>Plano da Recepcionista &amp; Orçamento</h2>
+              <span class="tag" id="fd-session-badge">Sem sessão ativa</span>
+            </div>
+            <div id="fd-session-card" class="empty-state">
+              Envie um objetivo ao lado para visualizar:
+              <ul>
+                <li>Serviços e etapas identificados</li>
+                <li>Conferência de entradas e formatos pelo Garçom I/O</li>
+                <li>Estimativa transparente em USD e Helicoin (HLC)</li>
+                <li>Botão de aprovação para iniciar a transmissão ao vivo</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- View 02: Live Stage Viewer (Transmissão por Etapas) -->
+      <section id="view-stage" class="view-panel">
+        <div class="panel">
+          <div class="panel-header">
+            <div>
+              <h2>Live Stage Viewer · Transmissão em Tempo Real por Etapas</h2>
+              <div class="subline" id="stage-order-meta">Selecione uma ordem na fila ou informe o ID abaixo</div>
+            </div>
+            <div class="btn-row">
+              <input id="stage-order-input" type="text" placeholder="ord-xxxxxxxxxx" class="compact-input" />
+              <button class="btn primary" onclick="attachStageOrderFromInput()">Conectar Stream</button>
+              <button class="btn danger" id="btn-cancel-order" onclick="cancelActiveOrder()" disabled>Cancelar Ordem</button>
+            </div>
+          </div>
+
+          <div class="stage-layout">
+            <div>
+              <h3 class="section-label">Linha de Produção (Etapas)</h3>
+              <div id="stage-timeline" class="stage-timeline empty-state">
+                Nenhuma ordem conectada ao palco ao vivo.
+              </div>
+              <h3 class="section-label" style="margin-top:16px;">Saída &amp; Aprovação da Etapa Selecionada</h3>
+              <div id="stage-output-box" class="code-preview">Aguardando seleção ou conclusão de etapa...</div>
+            </div>
+
+            <div>
+              <h3 class="section-label">Stream WebSocket Ao Vivo</h3>
+              <div id="stage-ws-log" class="ws-log"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- View 03: Activity Queue -->
+      <section id="view-queue" class="view-panel">
+        <div class="panel">
+          <div class="panel-header">
+            <h2>Activity Queue · Fila de Ordens &amp; Sessões</h2>
+            <button class="btn ghost" onclick="refreshOrders()">↻ Atualizar Fila</button>
+          </div>
+          <div id="queue-list" class="queue-list empty-state">Nenhuma ordem encontrada para este cliente.</div>
+        </div>
+      </section>
+
+      <!-- View 04: Approval Center -->
+      <section id="view-approvals" class="view-panel">
+        <div class="panel">
+          <div class="panel-header">
+            <h2>Approval Center · Confirmações Humanas (HITL)</h2>
+            <button class="btn ghost" onclick="refreshOrders()">↻ Verificar Pendências</button>
+          </div>
+          <div id="approvals-list" class="queue-list empty-state">Nenhuma aprovação pendente no momento.</div>
+        </div>
+      </section>
+
+      <!-- View 05: Catalog & MCP Connect -->
+      <section id="view-catalog" class="view-panel">
+        <div class="split-grid">
+          <div class="panel">
+            <div class="panel-header">
+              <h2>Instalação Agêntica &amp; MCP Config</h2>
+              <button class="btn primary" onclick="copyMcpConfig()">Copiar mcp.json</button>
+            </div>
+            <p class="muted-p">Use este snippet no Claude Desktop, Cursor, Antigravity, Codex ou Hermes para conectar diretamente via ponte <code>vespera-mcp</code>:</p>
+            <pre id="mcp-config-preview" class="code-preview"></pre>
+            <h3 class="section-label" style="margin-top:14px;">Skills Determinísticas HTTP 402 (USDC)</h3>
+            <div id="catalog-402-list" class="mini-list"></div>
+          </div>
+
+          <div class="panel">
+            <div class="panel-header">
+              <h2>Catálogo Público (17 Serviços &amp; Conectores)</h2>
+              <span class="tag">Vitrine Zero-Fricção</span>
+            </div>
+            <div id="catalog-services-list" class="mini-list"></div>
+            <h3 class="section-label" style="margin-top:14px;">Ondas de Conectores do Portal</h3>
+            <div id="catalog-waves-list" class="mini-list"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- View 06: Passport & Bag -->
+      <section id="view-passport" class="view-panel">
+        <div class="split-grid">
+          <div class="panel">
+            <div class="panel-header">
+              <h2>Passaporte do Morador</h2>
+              <button class="btn primary" onclick="registerCitizenPassport()">Registrar / Atualizar na Portaria</button>
+            </div>
+            <div class="row-2" style="margin-bottom:12px;">
+              <label>
+                <span>Tipo de Ator</span>
+                <select id="pass-actor-type">
+                  <option value="human">Humano</option>
+                  <option value="agent_model">Agente / Modelo IA</option>
+                </select>
+              </label>
+              <label>
+                <span>Nome de Exibição</span>
+                <input id="pass-display-name" type="text" placeholder="Seu nome ou nome do agente" />
+              </label>
+            </div>
+            <div id="passport-details" class="empty-state">Conecte um Client ID para visualizar o Passaporte.</div>
+          </div>
+
+          <div class="panel">
+            <div class="panel-header">
+              <h2>Bolsa Portátil &amp; Canais Conectados</h2>
+              <span class="tag">Escrow &amp; Entregas</span>
+            </div>
+            <div id="passport-bag" class="empty-state">Nenhum item na Bolsa Portátil ainda.</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- View 07: Deliverables & Usage -->
+      <section id="view-reports" class="view-panel">
+        <div class="split-grid">
+          <div class="panel">
+            <div class="panel-header">
+              <h2>Entregas &amp; Artefatos Produzidos</h2>
+              <button class="btn ghost" onclick="refreshOrders()">↻ Atualizar</button>
+            </div>
+            <div id="deliverables-list" class="queue-list empty-state">Nenhum artefato entregue ainda.</div>
+          </div>
+
+          <div class="panel">
+            <div class="panel-header">
+              <h2>Uso &amp; Origem das Suas Requisições</h2>
+              <span class="tag">Portas Entrada/Saída</span>
+            </div>
+            <div id="client-usage-box" class="empty-state">Carregando telemetria isolada do cliente...</div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="./app.js"></script>
+</body>
+</html>

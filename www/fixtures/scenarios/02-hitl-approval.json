@@ -1,0 +1,55 @@
+{
+  "id": "02-hitl-approval",
+  "title": "2. Compra com Portão Humano (HITL)",
+  "subtitle": "Serviço sensível pausa em awaiting_approval até confirmação",
+  "service_id": "svc-sales-outbound",
+  "cost_hlc": 45.0,
+  "requires_hitl": true,
+  "events_before_approval": [
+    {
+      "type": "front_desk_intake",
+      "stage": "Salão",
+      "detail": "Serviço svc-sales-outbound (sales) identificado. Orçamento: 45.0 HLC."
+    },
+    {
+      "type": "order_started",
+      "stage": "Escrow",
+      "detail": "45.0 HLC reservados em locked_hlc_atomic (Ordem #ORD-WWW-204)."
+    },
+    {
+      "type": "approval_required",
+      "stage": "Portão Humano (HITL)",
+      "detail": "Pausado: departamento 'sales' exige aprovação humana explícita antes do disparo."
+    }
+  ],
+  "events_after_approval": [
+    {
+      "type": "approval_granted",
+      "stage": "Portão Humano (HITL)",
+      "detail": "Confirmação humana recebida. Execução retomada."
+    },
+    {
+      "type": "item_complete",
+      "stage": "Execução",
+      "detail": "Lote outbound processado conforme escopo aprovado."
+    },
+    {
+      "type": "order_complete",
+      "stage": "Portas de Saída",
+      "detail": "Ordem concluída e recibo registrado na Prefeitura."
+    }
+  ],
+  "result": {
+    "order_id": "ORD-WWW-204",
+    "status": "completed",
+    "hlc_settled": 45.0,
+    "artifact_preview": {
+      "title": "Relatório de Execução Aprovada (Exemplo)",
+      "highlights": [
+        "Aprovação humana registrada antes da ação externa",
+        "Escrow liberado somente após conclusão"
+      ],
+      "download_path": "/api/v1/orders/ORD-WWW-204/artifacts/art-02/download"
+    }
+  }
+}
