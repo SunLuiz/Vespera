@@ -594,10 +594,19 @@
         </div>
       `).join('');
 
-      document.getElementById('catalog-402-list').innerHTML = state.catalog402.map((s) => `
+      const isSuspended =
+        String(cat402.commercial_state || '').toUpperCase() === 'SUSPENDED' ||
+        String(cat402.operational_mode || '').toLowerCase().includes('suspended');
+      const suspendedBanner = isSuspended
+        ? `<div class="alert-box" style="margin-bottom:10px;"><b>Modo Preview (x402 suspenso):</b> cobranças USDC na Base aguardam homologação. Não assine pagamentos; use as ferramentas gratuitas do Portal ou o <a href="/diagnostico">Diagnóstico IGSO gratuito</a>.</div>`
+        : '';
+
+      document.getElementById('catalog-402-list').innerHTML =
+        suspendedBanner +
+        state.catalog402.map((s) => `
         <div class="mini-card">
           <div><b>${escHtml(s.skill_id)}</b><br/><span class="muted-p">${escHtml(s.description)}</span></div>
-          <span class="tag">$${Number(s.price_usd || 0).toFixed(2)} USDC</span>
+          <span class="tag">$${Number(s.price_usd || 0).toFixed(2)} USDC${isSuspended ? ' · Preview' : ''}</span>
         </div>
       `).join('');
 
@@ -611,11 +620,13 @@
   }
 
   async function refreshPassportAndUsage() {
-    try {
-      const [pass, usage] = await Promise.all([
-        apiFetch(`/api/v1/vespera/citizens/${encodeURIComponent(state.clientId)}/passport`),
-        apiFetch(`/api/v1/vespera/portal/usage?client_id=${encodeURIComponent(state.clientId)}`),
-      ]);
+    const [passRes, usageRes] = await Promise.allSettled([
+      apiFetch(`/api/v1/vespera/citizens/${encodeURIComponent(state.clientId)}/passport`),
+      apiFetch(`/api/v1/vespera/portal/usage?client_id=${encodeURIComponent(state.clientId)}`),
+    ]);
+
+    if (passRes.status === 'fulfilled') {
+      const pass = passRes.value;
       const ia = pass.internal_attributes || {};
       const ea = pass.external_attributes || {};
       const hlc = ia.wallet_hlc || {};
@@ -644,9 +655,17 @@
           <div class="mini-card"><span><b>Canais conectados:</b> ${(pass.communication_channels || []).length}</span><span><b>Ferramentas:</b> ${(pass.tool_inventory || []).length}</span></div>
         </div>
       `;
+    } else {
+      const passEl = document.getElementById('passport-details');
+      if (passEl) {
+        passEl.className = '';
+        passEl.innerHTML = `<div class="alert-box">Não foi possível carregar o passaporte agora (${escHtml(passRes.reason?.message || 'erro')}).</div>`;
+      }
+    }
 
-      const ov = usage.overview || {};
-      const usageEl = document.getElementById('client-usage-box');
+    const usageEl = document.getElementById('client-usage-box');
+    if (usageRes.status === 'fulfilled') {
+      const ov = usageRes.value.overview || {};
       usageEl.className = '';
       usageEl.innerHTML = `
         <div class="mini-list">
@@ -656,7 +675,15 @@
           <div class="mini-card"><span><b>Origens detectadas:</b></span><span class="subline">${escHtml(JSON.stringify(ov.by_origin_channel || {}))}</span></div>
         </div>
       `;
-    } catch {}
+    } else if (usageEl) {
+      usageEl.className = '';
+      usageEl.innerHTML = `
+        <div class="alert-box">
+          <b>Modo visitante (somente leitura):</b> a telemetria isolada do cliente exige <code>X-API-Key</code> nas configurações acima.
+          Para começar gratuitamente agora, acesse o <a href="/diagnostico">Diagnóstico IGSO (R$ 0)</a> ou consulte <code>vespera.portal.discover</code> via MCP.
+        </div>
+      `;
+    }
   }
 
   window.registerCitizenPassport = async function registerCitizenPassport() {
