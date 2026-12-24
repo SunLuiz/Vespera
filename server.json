@@ -1,0 +1,30 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.SunLuiz/vespera",
+  "description": "Véspera (NOS) — Servidor MCP remoto e catálogo determinístico de auditoria IGSO 360, YouTube Hookscore, Unit Economics + RICE, conformidade BR (Lei 14.133 / LC 214) e verificação de segredos.",
+  "repository": {
+    "url": "https://github.com/SunLuiz/Vespera",
+    "source": "github"
+  },
+  "version": "0.4.0",
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://api.novalis.site/mcp",
+      "headers": [
+        {
+          "name": "X-API-Key",
+          "description": "Chave de API opcional para ferramentas autenticadas do Portal.",
+          "isRequired": false,
+          "isSecret": true
+        },
+        {
+          "name": "PAYMENT-SIGNATURE",
+          "description": "Prova de pagamento x402 V2 (USDC em Base) quando exigida por skill monetizada.",
+          "isRequired": false,
+          "isSecret": false
+        }
+      ]
+    }
+  ]
+}

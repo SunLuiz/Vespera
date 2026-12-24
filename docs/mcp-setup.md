@@ -20,7 +20,7 @@ A Véspera suporta dois modos de conexão MCP:
     "vespera": {
       "command": "vespera-mcp",
       "env": {
-        "VESPERA_BASE_URL": "http://localhost:8080",
+        "VESPERA_BASE_URL": "https://api.novalis.site",
         "VESPERA_API_KEY": "SUA_API_KEY",
         "VESPERA_CLIENT_ID": "meu-agente-01",
         "VESPERA_SOURCE_REPO": "SunLuiz/Vespera"
@@ -36,7 +36,7 @@ A Véspera suporta dois modos de conexão MCP:
 
 ## Opção B — MCP HTTP Remoto Direto
 
-Envie requisições `POST <BASE_URL>/mcp` com `Content-Type: application/json`:
+Envie requisições `POST https://api.novalis.site/mcp` (ou `POST <BASE_URL>/mcp`) com `Content-Type: application/json`:
 
 ```json
 {
@@ -48,7 +48,7 @@ Envie requisições `POST <BASE_URL>/mcp` com `Content-Type: application/json`:
 ```
 
 - Para tools `vespera.portal.*` autenticadas, inclua `X-API-Key: <SUA_API_KEY>`.
-- Para skills pagas avulsas (`vespera.igso_diagnostic_360`, `vespera.br_legal_norm_audit`, etc.), inclua `X-402-Payment: <json-ou-base64>`.
+- Para skills pagas avulsas (`vespera.youtube_hookscore`, `vespera.igso_diagnostic_360`, `vespera.br_legal_norm_audit`, etc.) via x402 V2, siga o desafio `PAYMENT-REQUIRED` enviando `PAYMENT-SIGNATURE: <base64-payload>` (ou `X-402-Payment` quando sandbox local estiver explicitamente habilitado).
 
 ---
 

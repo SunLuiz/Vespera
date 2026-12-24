@@ -23,3 +23,6 @@ vespera-mcp = "vespera_client.mcp_stdio:main"
 
 [tool.setuptools.packages.find]
 where = ["src"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]

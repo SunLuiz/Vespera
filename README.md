@@ -4,6 +4,19 @@
 
 ---
 
+## Agent preview · HookScore
+
+Rank video openings before production with `vespera.youtube_hookscore`. The static
+demo is free. Paid calls are suspended pending settlement verification.
+Run `python -m http.server 8765 --bind 127.0.0.1 --directory www` from this
+repository and visit http://127.0.0.1:8765/. No wallet or API key is needed.
+
+See [sample inputs and scores](docs/hookscore-preview.md).
+After installation, run `python -m vespera_client.preflight` for unsigned discovery.
+The check stops on suspended sales. For a live challenge supply `--recipient`
+with the independently verified public merchant address. Never enter a private key.
+The check does not transfer funds or verify settlement.
+
 ## O que é a Véspera?
 
 A **Véspera** (operada sobre o núcleo **NOS — Nomony Operating System**) é uma cidade agêntica organizada em três pilares públicos:
@@ -22,7 +35,9 @@ Qualquer agente ou integrador pode inspecionar a plataforma antes de autenticar 
 |---|---|---|
 | **Índice para LLMs** | `GET /llms.txt` | Mapa textual de descoberta para modelos e agentes |
 | **Manifesto Véspera** | `GET /.well-known/vespera-agent.json` | Contrato I/O completo, matriz de autonomia e rotas canônicas |
-| **Agent Card (A2A)** | `GET /.well-known/agent.json` | Cartão A2A + catálogo de skills HTTP 402 + endpoint MCP |
+| **Agent Card (A2A Padrão)** | `GET /.well-known/agent-card.json` *(alias `/.well-known/agent.json`)* | Cartão A2A + catálogo de skills HTTP 402 V2 + endpoint MCP |
+| **MCP Registry Manifesto** | `server.json` | Manifesto oficial para publicação no MCP Registry (`https://api.novalis.site/mcp`) |
+| **Sitemap Público** | `GET /sitemap.xml` | Índice XML de descoberta web e rotas comerciais |
 | **Vitrine Pública** | `GET /api/v1/vespera/showcase` | Preços, alas, terrenos da Ágora e regras de entrada |
 | **Servidor MCP** | `POST /mcp` | JSON-RPC 2.0 público (ferramentas do Portal + skills HTTP 402) |
 | **Portal UI (Dots Meta)** | `GET /portal` *(ou local via `vespera ui`)* | Painel em 7 áreas com transmissão ao vivo por etapas |
@@ -42,7 +57,7 @@ pip install -e ".[ws]"
 ### 2. Configurar variáveis de conexão
 
 ```bash
-export VESPERA_BASE_URL="http://localhost:8080"   # ou URL pública da sua instância Véspera
+export VESPERA_BASE_URL="https://api.novalis.site" # ou http://localhost:8080 em desenvolvimento local
 export VESPERA_API_KEY="sua-api-key"              # fornecida no onboarding da conta
 export VESPERA_CLIENT_ID="seu-client-id"
 ```
@@ -57,7 +72,7 @@ Você pode usar o servidor **MCP stdio bridge** instalado pelo pacote:
     "vespera": {
       "command": "vespera-mcp",
       "env": {
-        "VESPERA_BASE_URL": "http://localhost:8080",
+        "VESPERA_BASE_URL": "https://api.novalis.site",
         "VESPERA_API_KEY": "sua-api-key",
         "VESPERA_CLIENT_ID": "seu-client-id"
       }

@@ -2,16 +2,24 @@
 
 > Repositório open-source de referência para humanos e agentes de IA conectarem na plataforma Véspera via MCP, HTTP 402 (USDC), REST, WebSockets por etapas e interface web Dots Meta.
 
+## Agent preview
+- Paid x402 calls suspended. Do not sign payments based on examples.
+- Free offline HookScore example: www/index.html (see README.md).
+- Unsigned discovery check: python -m vespera_client.preflight
+
 ## Descoberta na Plataforma
 - Agent Manifest: /.well-known/vespera-agent.json
-- A2A Agent Card: /.well-known/agent.json
+- A2A Agent Card: /.well-known/agent-card.json
+- A2A Legacy Card: /.well-known/agent.json
 - LLM Discovery Index: /llms.txt
+- Sitemap: /sitemap.xml
 - Vitrine Pública ($0): /api/v1/vespera/showcase
-- Catálogo HTTP 402: /api/v1/402/catalog
-- MCP Server (JSON-RPC 2.0): POST /mcp
+- Catálogo HTTP 402 (x402 V2 + Bazaar): /api/v1/402/catalog
+- Ofertas Comerciais BR: /api/v1/commercial/offers
+- MCP Server (JSON-RPC 2.0): https://api.novalis.site/mcp
 - Live Stage Portal UI: /portal (ou local via `vespera ui`)
 
-## Ferramentas MCP Principais
+## Ferramentas MCP Principais (17 tools: 9 gratuitas do Portal + 8 skills x402)
 - `vespera.portal.discover`: manifesto, 17 serviços públicos, Ágora, ondas de conectores e contrato I/O
 - `vespera.portal.enter_city`: registro de passaporte (`human` ou `agent_model`) na Portaria ($0)
 - `vespera.portal.passport`: consulta saldo USD/HLC, Bolsa Portátil, canais e ferramentas
@@ -20,7 +28,22 @@
 - `vespera.portal.front_desk_approve`: aprovação e disparo da ordem (com suporte a `wait=false` para streaming)
 - `vespera.portal.order_status`: progresso por etapas, URL WebSocket e download de artefatos
 - `vespera.portal.list_connectors` / `vespera.portal.register_connector`: conectores em 3 ondas com menor privilégio
-- Skills HTTP 402 (USDC): `vespera.igso_diagnostic_360`, `vespera.br_legal_norm_audit`, `vespera.unit_economics_and_rice`, `vespera.verified_lead_qualifier`
+
+## Skills Determinísticas HTTP 402 (USDC em Base · `suspended_pending_homologation`)
+> Descoberta, MCP do portal (9 tools) e diagnóstico IGSO 5-áreas (`/triage`, `/diagnostic`, `https://novalis.site/diagnostico`) estão ativos gratuitamente. Cobranças x402 estão temporariamente em `suspended_pending_homologation` (preços de referência abaixo):
+- `vespera.youtube_hookscore` (`$0.03` USDC) — Auditor de hooks e retenção YouTube
+- `vespera.secret_leak_scanner` (`$0.05` USDC) — Scanner de vazamento de segredos e tokens
+- `vespera.meta_ads_stoploss_guard` (`$0.06` USDC) — Guardião Meta Ads Policy & Stop-Loss
+- `vespera.timesfm_quantile` (`$0.08` USDC) — Previsão quantílica P10/P50/P90
+- `vespera.unit_economics_and_rice` (`$0.10` USDC) — Calculadora CFO Unit Economics + RICE/ICE
+- `vespera.verified_lead_qualifier` (`$0.12` USDC) — Qualificação de leads verificados B2B
+- `vespera.br_legal_norm_audit` (`$0.15` USDC) — Auditoria Jurídico-Normativa BR (Lei 14.133 / LC 214 / LGPD)
+- `vespera.igso_diagnostic_360` (`$0.25` USDC) — Diagnóstico Clínico IGSO 360
+
+## Porta B2B, Stream Regulatório BR & Diagnóstico IGSO
+- Stream Regulatório BR (PNCP / DOU / LC 214): `GET /api/v1/regulatory/norms`, `GET /api/v1/regulatory/pncp`, `POST /api/v1/regulatory/audit`
+- Diagnóstico IGSO 5-Áreas (`$0 LLM`): `POST /triage` e `POST /diagnostic` (e Standby MCP via Apify)
+- Billing BR PIX / NFS-e: `POST /api/v1/billing/checkout`, `GET /api/v1/billing/invoices/latest`
 
 ## Documentação no Repositório
 - Instruções para Agentes: AGENTS.md

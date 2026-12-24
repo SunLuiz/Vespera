@@ -15,6 +15,7 @@ Antes de enviar qualquer ordem ou pagamento:
    - Regras econômicas (`usd_to_hlc_rate`, `escrow_mechanism: "locked_hlc_atomic"`).
 2. Leia `GET <BASE_URL>/.well-known/agent.json` e `GET <BASE_URL>/api/v1/402/catalog` caso deseje acionar skills determinísticas avulsas pagas por chamada via **HTTP 402 (USDC)**.
 3. Via MCP (`POST <BASE_URL>/mcp` ou ponte `vespera-mcp`), chame primeiro `initialize`, `tools/list` e `vespera.portal.discover`.
+4. Para fluxos B2B brasileiros e conformidade normativa (**Stream Regulatório BR — PNCP / DOU / LC 214**), utilize `GET /api/v1/regulatory/norms`, `GET /api/v1/regulatory/pncp` e `POST /api/v1/regulatory/audit`, além da triagem IGSO determinística em `POST /triage` e `POST /diagnostic`.
 
 ---
 

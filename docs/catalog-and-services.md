@@ -6,7 +6,7 @@ A Véspera organiza suas ofertas públicas em **duas Portas de Entrada (1ª Onda
 
 ## 0. Portas de Entrada da Plataforma (1ª Onda)
 
-1. **Porta B2A (`HTTP 402` + `MCP`):** skills determinísticas de baixa latência (`< 250ms`, `$0 LLM`) pagas por chamada em USDC (`$0.10`–`$0.25`) — foco em auditoria normativa BR, diagnóstico IGSO 360°, unit economics e validação de leads B2B.
+1. **Porta B2A (`HTTP 402` + `MCP`):** skills determinísticas de baixa latência (`< 250ms`, `$0 LLM`) pagas por chamada em USDC (`$0.03`–`$0.25` na Base; atualmente em `preview / suspended_pending_homologation`) — foco em auditoria normativa BR, diagnóstico IGSO 360°, unit economics, HookScore, segurança e validação de leads B2B.
 2. **Porta B2B (`Portal Autenticado` + `Stream Regulatório`):** assistente contínuo com memória estruturada por cliente, comandos `/`, rotinas silenciosas orientadas a delta e atendimento multi-especialidade sob aprovação humana explícita.
 
 ---
@@ -52,12 +52,18 @@ A Véspera organiza suas ofertas públicas em **duas Portas de Entrada (1ª Onda
 
 ## 2. Skills Determinísticas via Porta HTTP 402 (`USDC`) + MCP
 
-Para chamadas diretas M2M sem criação de sessão no Salão, a plataforma expõe skills determinísticas (`$0 LLM` no processamento) sob pagamento `HTTP 402 Payment Required`:
+> **Status comercial atual (`v0.4.0`):** `preview / suspended_pending_homologation`. As 9 ferramentas gratuitas `vespera.portal.*` e a triagem IGSO 5-áreas (`/triage`, `/diagnostic`, `https://novalis.site/diagnostico`) estão ativas gratuitamente; não assine pagamentos x402 até a ativação oficial em `/api/v1/402/catalog`.
 
-- `vespera.igso_diagnostic_360` — Diagnóstico clínico IGSO 360° (9 órgãos / 45 critérios com trava fisiológica).
-- `vespera.br_legal_norm_audit` — Auditoria determinística de normas brasileiras (Lei 14.133, NRs, CNAE, LGPD).
-- `vespera.unit_economics_and_rice` — Cálculo de Unit Economics (CAC, LTV, Payback) e priorização RICE/ICE.
-- `vespera.verified_lead_qualifier` — Validação técnica de leads B2B, domínios corporativos e higiene de listas.
+Para chamadas diretas M2M sem criação de sessão no Salão, a plataforma expõe **8 skills determinísticas** (`$0 LLM` no processamento) via catálogo `HTTP 402 Payment Required` (preços de referência em USDC na Base):
+
+- `vespera.youtube_hookscore` (`$0.03` USDC) — Auditor determinístico de hooks e retenção YouTube.
+- `vespera.secret_leak_scanner` (`$0.05` USDC) — Scanner de vazamento de segredos e tokens.
+- `vespera.meta_ads_stoploss_guard` (`$0.06` USDC) — Guardião Meta Ads Policy & Stop-Loss.
+- `vespera.timesfm_quantile` (`$0.08` USDC) — Previsão quantílica P10/P50/P90.
+- `vespera.unit_economics_and_rice` (`$0.10` USDC) — Cálculo de Unit Economics (CAC, LTV, Payback) e priorização RICE/ICE.
+- `vespera.verified_lead_qualifier` (`$0.12` USDC) — Validação técnica de leads B2B, domínios corporativos e higiene de listas.
+- `vespera.br_legal_norm_audit` (`$0.15` USDC) — Auditoria determinística de normas brasileiras (Lei 14.133, LC 214, NRs, CNAE, LGPD).
+- `vespera.igso_diagnostic_360` (`$0.25` USDC) — Diagnóstico clínico IGSO 360° (9 órgãos / 45 critérios com trava fisiológica).
 
 Liste o catálogo atualizado a qualquer momento via `GET /api/v1/402/catalog` ou `tools/list` em `/mcp`.
 

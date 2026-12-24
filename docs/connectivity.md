@@ -7,9 +7,9 @@ Este documento descreve **todos os meios oficiais de conexão** para clientes hu
 ## 1. Autenticação & Headers de Origem
 
 ### Autenticação
-- **Descoberta pública (`$0`):** `/.well-known/*`, `/llms.txt`, `/api/v1/vespera/showcase`, `/api/v1/vespera/manifest`, `/api/v1/vespera/agora` e `/api/v1/402/catalog` funcionam sem API Key.
+- **Descoberta pública (`$0`):** `/.well-known/agent-card.json`, `/.well-known/agent.json`, `/.well-known/vespera-agent.json`, `/llms.txt`, `/sitemap.xml`, `/api/v1/vespera/showcase`, `/api/v1/vespera/manifest`, `/api/v1/vespera/agora` e `/api/v1/402/catalog` funcionam sem API Key (base oficial: `https://api.novalis.site`).
 - **Operações de conta, Salão e Ordens:** envie `X-API-Key: <sua-chave>` ou `Authorization: Bearer <sua-chave>`.
-- **Chamadas M2M Stateless (Porta HTTP 402):** aceitam prova de pagamento no header `X-402-Payment` (JSON ou Base64URL) com `client_id`, `amount`, `currency` (`USDC`/`USD`/`RLUSD`), `chain`, `tx_hash` e `idempotency_key`.
+- **Chamadas M2M Stateless (Porta HTTP 402 V2):** quando habilitada em produção com facilitador x402 V2, envie `PAYMENT-SIGNATURE` (payload Base64 JSON assinado conforme resposta `PAYMENT-REQUIRED` + extensão Bazaar; a resposta liquidada retorna `PAYMENT-RESPONSE`). Em testes locais autorizados (`X402_ALLOW_SANDBOX=true`), o header legado `X-402-Payment` segue compatível.
 
 ### Rastreabilidade de Origem (Controladoria de Portas)
 A plataforma registra a porta de entrada, a porta de saída e a origem da requisição para auditoria de segurança e usabilidade do próprio cliente. Ao integrar via código ou agente, envie:
