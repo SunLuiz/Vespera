@@ -6,10 +6,20 @@
 
 ## Agent preview · HookScore
 
-Rank video openings before production with `vespera.youtube_hookscore`. The static
-demo is free. Paid calls are suspended pending settlement verification.
-Run `python -m http.server 8765 --bind 127.0.0.1 --directory www` from this
-repository and visit http://127.0.0.1:8765/. No wallet or API key is needed.
+Rank video openings before production with `vespera.youtube_hookscore`. The interactive
+demo is free and runs directly in your browser (zero install, no wallet or API key):
+**https://novalis.site/demo/**. Paid calls are suspended pending settlement verification.
+
+Offline alternative: run `python -m http.server 8765 --bind 127.0.0.1 --directory www`
+from this repository and visit http://127.0.0.1:8765/.
+
+Quick unsigned MCP check (`curl`):
+
+```bash
+curl -sS -X POST https://api.novalis.site/mcp \
+  -H "Content-Type: application/json" \
+  -d '{"jsonrpc":"2.0","id":1,"method":"tools/list","params":{}}'
+```
 
 See [sample inputs and scores](docs/hookscore-preview.md).
 After installation, run `python -m vespera_client.preflight` for unsigned discovery.
