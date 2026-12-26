@@ -4,19 +4,29 @@
 
 ---
 
-## Agent preview · HookScore
+## HookScore demo and unsigned MCP checks
 
 Rank video openings before production with `vespera.youtube_hookscore`. The interactive
-demo is free and runs directly in your browser (zero install, no wallet or API key):
-**https://novalis.site/demo/**. Paid calls are suspended pending settlement verification.
+demo runs without installation, a wallet or an API key.
+**https://novalis.site/demo/**
 
-Offline alternative: run `python -m http.server 8765 --bind 127.0.0.1 --directory www`
+The [live catalog](https://api.novalis.site/api/v1/402/catalog) enables x402 V2
+charges in USDC on Base. The first end-to-end paid settlement and delivery
+check is still pending. An unsigned quote alone does not confirm settlement.
+
+Try the [Python](examples/mcp_x402_minimal.py) or [Node.js 18+](examples/mcp_x402_minimal.mjs)
+example to request a HookScore quote without a wallet. Both stop before payment.
+See the [price and input table](docs/catalog-and-services.md#x402).
+
+Local alternative: run `python -m http.server 8765 --bind 127.0.0.1 --directory www`
 from this repository and visit http://127.0.0.1:8765/.
+The local page still needs network access for live scoring.
 
 Quick unsigned MCP check (`curl`):
 
 ```bash
 curl -sS -X POST https://api.novalis.site/mcp \
+  -H "Accept: application/json, text/event-stream" \
   -H "Content-Type: application/json" \
   -d '{"jsonrpc":"2.0","id":1,"method":"tools/list","params":{}}'
 ```

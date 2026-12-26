@@ -6,7 +6,7 @@ A Véspera organiza suas ofertas públicas em **duas Portas de Entrada (1ª Onda
 
 ## 0. Portas de Entrada da Plataforma (1ª Onda)
 
-1. **Porta B2A (`HTTP 402` + `MCP`):** skills determinísticas de baixa latência (`< 250ms`, `$0 LLM`) pagas por chamada em USDC (`$0.03`–`$0.25` na Base; atualmente em `preview / suspended_pending_homologation`) — foco em auditoria normativa BR, diagnóstico IGSO 360°, unit economics, HookScore, segurança e validação de leads B2B.
+1. **Porta B2A (HTTP e MCP)** oferece oito ferramentas pagas por chamada em USDC na Base. Consulte os termos atuais antes de assinar.
 2. **Porta B2B (`Portal Autenticado` + `Stream Regulatório`):** assistente contínuo com memória estruturada por cliente, comandos `/`, rotinas silenciosas orientadas a delta e atendimento multi-especialidade sob aprovação humana explícita.
 
 ---
@@ -50,22 +50,35 @@ A Véspera organiza suas ofertas públicas em **duas Portas de Entrada (1ª Onda
 
 ---
 
-## 2. Skills Determinísticas via Porta HTTP 402 (`USDC`) + MCP
+<a id="x402"></a>
+## 2. Ferramentas x402 V2 via HTTP e MCP
 
-> **Status comercial atual (`v0.4.0`):** `preview / suspended_pending_homologation`. As 9 ferramentas gratuitas `vespera.portal.*` e a triagem IGSO 5-áreas (`/triage`, `/diagnostic`, `https://novalis.site/diagnostico`) estão ativas gratuitamente; não assine pagamentos x402 até a ativação oficial em `/api/v1/402/catalog`.
+A cobrança está habilitada. A primeira confirmação de pagamento real com entrega e conciliação continua pendente.
 
-Para chamadas diretas M2M sem criação de sessão no Salão, a plataforma expõe **8 skills determinísticas** (`$0 LLM` no processamento) via catálogo `HTTP 402 Payment Required` (preços de referência em USDC na Base):
+| Ferramenta | USDC por chamada | Entrada mínima |
+|---|---:|---|
+| `vespera.meta_ads_stoploss_guard` | 0.06 | `ad_copy` ou `spend_usd` |
+| `vespera.verified_lead_qualifier` | 0.12 | `email` ou `leads` |
+| `vespera.br_legal_norm_audit` | 0.15 | `text` |
+| `vespera.secret_leak_scanner` | 0.05 | `text` |
+| `vespera.unit_economics_and_rice` | 0.10 | `cac` e `arpu` ou `items` |
+| `vespera.igso_diagnostic_360` | 0.25 | `organs` ou `scores` |
+| `vespera.timesfm_quantile` | 0.08 | `series` |
+| `vespera.youtube_hookscore` | 0.03 | `hook` ou `hooks` |
 
-- `vespera.youtube_hookscore` (`$0.03` USDC) — Auditor determinístico de hooks e retenção YouTube.
-- `vespera.secret_leak_scanner` (`$0.05` USDC) — Scanner de vazamento de segredos e tokens.
-- `vespera.meta_ads_stoploss_guard` (`$0.06` USDC) — Guardião Meta Ads Policy & Stop-Loss.
-- `vespera.timesfm_quantile` (`$0.08` USDC) — Previsão quantílica P10/P50/P90.
-- `vespera.unit_economics_and_rice` (`$0.10` USDC) — Cálculo de Unit Economics (CAC, LTV, Payback) e priorização RICE/ICE.
-- `vespera.verified_lead_qualifier` (`$0.12` USDC) — Validação técnica de leads B2B, domínios corporativos e higiene de listas.
-- `vespera.br_legal_norm_audit` (`$0.15` USDC) — Auditoria determinística de normas brasileiras (Lei 14.133, LC 214, NRs, CNAE, LGPD).
-- `vespera.igso_diagnostic_360` (`$0.25` USDC) — Diagnóstico clínico IGSO 360° (9 órgãos / 45 critérios com trava fisiológica).
+Consulte `tools/list` para tipos e limites e [o catálogo](https://api.novalis.site/api/v1/402/catalog) para preços atuais.
+A meta de processamento interno é inferior a 250 ms. Rede, facilitador e liquidação ficam fora dessa meta. Não há garantia de latência ponta a ponta.
 
-Liste o catálogo atualizado a qualquer momento via `GET /api/v1/402/catalog` ou `tools/list` em `/mcp`.
+Uma consulta REST sem pagamento pode devolver HTTP 402 até com um objeto vazio para descoberta.
+Uma entrada inválida não vazia pode gerar 400 ou 422 antes da cobrança. Pelo MCP, procure
+`result.isError` e `result.structuredContent.accepts` para identificar uma cotação.
+Confira o recurso, destinatário, rede, ativo e valor de forma independente antes de autorizar qualquer pagamento.
+
+### Modalidades IGSO
+
+A [triagem direta de cinco áreas](https://novalis.site/diagnostico) é gratuita conforme as condições da Cidade.
+O [Actor da Apify](https://apify.com/luiz.antonio/vespera-igso-mcp) cobra US$ 0,01 por `mcp-triage-call` e US$ 0,05 por `mcp-igso-diagnostic`.
+O IGSO 360 via x402 custa 0,25 USDC e cobre 9 órgãos e 45 critérios, com opção `strict_evidence` e radar SVG.
 
 ---
 
