@@ -1,0 +1,28 @@
+name: Publish Vespera MCP 0.4.0
+on:
+  push:
+    branches: ['publish/mcp-0.4.0']
+    paths: ['.github/workflows/publish-mcp-040.yml']
+permissions:
+  contents: read
+  id-token: write
+jobs:
+  publish:
+    if: github.repository == 'SunLuiz/Vespera'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Verify the reviewed manifest and official publisher
+        run: |
+          set -euo pipefail
+          curl -fsSL https://raw.githubusercontent.com/SunLuiz/Vespera/fbbf3f429b7774fcf44a7eb2a25d8e19e32f6ec5/server.json -o server.json
+          test "$(git hash-object server.json)" = 96046671e55d75e887e1c2f12f695062b165e714
+          curl -fsSL https://github.com/modelcontextprotocol/registry/releases/download/v1.8.42/mcp-publisher_linux_amd64.tar.gz -o publisher.tar.gz
+          echo 'f4d61a0bff64fb829bb9be5baaa09e9d1fa3f63ada3f25d2017ce3a4109ba694  publisher.tar.gz' | sha256sum -c -
+          tar -xzf publisher.tar.gz mcp-publisher
+          ./mcp-publisher validate server.json
+      - name: Publish using GitHub OIDC
+        run: |
+          set -euo pipefail
+          ./mcp-publisher login github-oidc
+          ./mcp-publisher publish
