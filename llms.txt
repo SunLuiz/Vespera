@@ -2,9 +2,9 @@
 
 > Repositório open-source de referência para humanos e agentes de IA conectarem na plataforma Véspera via MCP, HTTP 402 (USDC), REST, WebSockets por etapas e interface web Dots Meta.
 
-## Agent preview
-- Paid x402 calls suspended. Do not sign payments based on examples.
-- Free offline HookScore example: www/index.html (see README.md).
+## Unsigned discovery
+- x402 V2 charges enabled in USDC on Base. End-to-end paid settlement and delivery verification pending. Never sign payments based on examples.
+- Free HookScore demo at https://novalis.site/demo/. Live scoring requires a network connection.
 - Unsigned discovery check: python -m vespera_client.preflight
 
 ## Descoberta na Plataforma
@@ -29,8 +29,8 @@
 - `vespera.portal.order_status`: progresso por etapas, URL WebSocket e download de artefatos
 - `vespera.portal.list_connectors` / `vespera.portal.register_connector`: conectores em 3 ondas com menor privilégio
 
-## Skills Determinísticas HTTP 402 (USDC em Base · `suspended_pending_homologation`)
-> Descoberta, MCP do portal (9 tools) e diagnóstico IGSO 5-áreas (`/triage`, `/diagnostic`, `https://novalis.site/diagnostico`) estão ativos gratuitamente. Cobranças x402 estão temporariamente em `suspended_pending_homologation` (preços de referência abaixo):
+## Ferramentas x402 V2 em USDC na Base
+Consulte o preço e o estado atual em https://api.novalis.site/api/v1/402/catalog. Os exemplos em examples/mcp_x402_minimal.py e examples/mcp_x402_minimal.mjs apenas consultam o preço.
 - `vespera.youtube_hookscore` (`$0.03` USDC) — Auditor de hooks e retenção YouTube
 - `vespera.secret_leak_scanner` (`$0.05` USDC) — Scanner de vazamento de segredos e tokens
 - `vespera.meta_ads_stoploss_guard` (`$0.06` USDC) — Guardião Meta Ads Policy & Stop-Loss
@@ -42,7 +42,9 @@
 
 ## Porta B2B, Stream Regulatório BR & Diagnóstico IGSO
 - Stream Regulatório BR (PNCP / DOU / LC 214): `GET /api/v1/regulatory/norms`, `GET /api/v1/regulatory/pncp`, `POST /api/v1/regulatory/audit`
-- Diagnóstico IGSO 5-Áreas (`$0 LLM`): `POST /triage` e `POST /diagnostic` (e Standby MCP via Apify)
+- Triagem direta de 5 áreas em POST /triage e POST /diagnostic, gratuita conforme as condições da Cidade.
+- Apify IGSO cobra por evento em USD. mcp-triage-call custa US$ 0,01 e mcp-igso-diagnostic custa US$ 0,05.
+- IGSO 360 via x402 custa 0,25 USDC por chamada e avalia 9 órgãos e 45 critérios.
 - Billing BR PIX / NFS-e: `POST /api/v1/billing/checkout`, `GET /api/v1/billing/invoices/latest`
 
 ## Documentação no Repositório
