@@ -1,5 +1,5 @@
 {
-  "name": "Vespera HookScore Batch (20 openings -> $0.03 USDC on Base)",
+  "name": "Vespera HookScore Batch — DEMO Unsigned Quote (20 openings -> 0.03 USDC on Base)",
   "nodes": [
     {
       "parameters": {},
@@ -17,7 +17,7 @@
               "id": "hooks-json",
               "name": "hooks",
               "type": "array",
-              "value": "=[{\"id\":\"h01\",\"text\":\"Why do 90% of B2B demos fail in the first 20 seconds?\"},{\"id\":\"h02\",\"text\":\"Stop sending PDF proposals before checking these 3 numbers.\"},{\"id\":\"h03\",\"text\":\"Today we are going to talk about sales.\"},{\"id\":\"h04\",\"text\":\"I audited 180 public tenders — 1 line hid 245 licenses.\"},{\"id\":\"h05\",\"text\":\"3 pricing traps that cut agency margins in half.\"},{\"id\":\"h06\",\"text\":\"How to rank 20 video hooks for $0.03 total.\"},{\"id\":\"h07\",\"text\":\"Your AI agent gets HTTP 402. Here is what it should check.\"},{\"id\":\"h08\",\"text\":\"5 reasons cold emails land in spam before reply 1.\"},{\"id\":\"h09\",\"text\":\"Before recording a 10-minute video, test these openings.\"},{\"id\":\"h10\",\"text\":\"The exact checklist our editors use before filming.\"},{\"id\":\"h11\",\"text\":\"Why one agency tripled retention without changing cameras.\"},{\"id\":\"h12\",\"text\":\"Do not spend $50 on Meta Ads before this stop-loss check.\"},{\"id\":\"h13\",\"text\":\"How much does 1,000 API calls actually cost your client?\"},{\"id\":\"h14\",\"text\":\"This single mistake voids your bid in under 2 minutes.\"},{\"id\":\"h15\",\"text\":\"Welcome back to our weekly channel update.\"},{\"id\":\"h16\",\"text\":\"20 hooks compared in under 250ms — see which wins.\"},{\"id\":\"h17\",\"text\":\"Cut editing rework by testing hooks before the shoot.\"},{\"id\":\"h18\",\"text\":\"Here is what buyers actually read on line one.\"},{\"id\":\"h19\",\"text\":\"How to automate hook scoring inside n8n safely.\"},{\"id\":\"h20\",\"text\":\"One call, 20 ranked hooks, $0.0015 per opening.\"}]"
+              "value": "=[{\"id\":\"h01\",\"text\":\"Why do 90% of B2B demos fail in the first 20 seconds?\"},{\"id\":\"h02\",\"text\":\"Stop sending PDF proposals before checking these 3 numbers.\"},{\"id\":\"h03\",\"text\":\"Today we are going to talk about sales.\"},{\"id\":\"h04\",\"text\":\"I audited 180 public tenders — 1 line hid 245 licenses.\"},{\"id\":\"h05\",\"text\":\"3 pricing traps that cut agency margins in half.\"},{\"id\":\"h06\",\"text\":\"How to rank 20 video hooks for 0.03 USDC total.\"},{\"id\":\"h07\",\"text\":\"Your AI agent gets HTTP 402. Here is what it should check.\"},{\"id\":\"h08\",\"text\":\"5 reasons cold emails land in spam before reply 1.\"},{\"id\":\"h09\",\"text\":\"Before recording a 10-minute video, test these openings.\"},{\"id\":\"h10\",\"text\":\"The exact checklist our editors use before filming.\"},{\"id\":\"h11\",\"text\":\"Why one agency tripled retention without changing cameras.\"},{\"id\":\"h12\",\"text\":\"Do not spend 50 USD on Meta Ads before this stop-loss check.\"},{\"id\":\"h13\",\"text\":\"How much does 1,000 API calls actually cost your client?\"},{\"id\":\"h14\",\"text\":\"This single mistake voids your bid in under 2 minutes.\"},{\"id\":\"h15\",\"text\":\"Welcome back to our weekly channel update.\"},{\"id\":\"h16\",\"text\":\"20 hooks compared in under 250ms — see which wins.\"},{\"id\":\"h17\",\"text\":\"Cut editing rework by testing hooks before the shoot.\"},{\"id\":\"h18\",\"text\":\"Here is what buyers actually read on line one.\"},{\"id\":\"h19\",\"text\":\"How to automate hook scoring inside n8n safely.\"},{\"id\":\"h20\",\"text\":\"One call, 20 ranked hooks, 0.0015 USDC per opening.\"}]"
             }
           ]
         },
@@ -39,7 +39,8 @@
         "options": {
           "response": {
             "response": {
-              "neverError": true
+              "neverError": true,
+              "fullResponse": true
             }
           }
         }
@@ -49,7 +50,18 @@
       "type": "n8n-nodes-base.httpRequest",
       "typeVersion": 4.2,
       "position": [700, 300],
-      "notes": "Returns HTTP 402 with PAYMENT-REQUIRED header ($0.03 USDC = 30000 micro-USDC on Base eip155:8453). Validate payTo & max amount ($0.03) before attaching PAYMENT-SIGNATURE."
+      "notes": "DEMO ONLY (unsigned quote): Returns HTTP 402 with PAYMENT-REQUIRED header (0.03 USDC = 30000 micro-USDC on Base eip155:8453). Validate payTo & max amount before any authorized signed purchase integration."
+    },
+    {
+      "parameters": {
+        "jsCode": "const headers = $input.first().json.headers || {};\nconst raw = headers['payment-required'] || headers['PAYMENT-REQUIRED'] || '';\nif (!raw) {\n  return [{ json: { ok: false, demo_only: true, error: 'Missing PAYMENT-REQUIRED header' } }];\n}\nconst decoded = JSON.parse(Buffer.from(raw, 'base64').toString('utf8'));\nconst offer = (decoded.accepts || [])[0] || {};\nconst micro = Number(offer.amount || 0);\nreturn [{\n  json: {\n    ok: true,\n    demo_only: true,\n    flow_type: 'DEMO_UNSIGNED_X402_QUOTE',\n    x402_version: decoded.x402Version,\n    amount_micro_usdc: String(offer.amount || ''),\n    amount_usdc: micro / 1_000_000,\n    network: offer.network,\n    asset: offer.asset,\n    pay_to: offer.payTo,\n    resource_url: (decoded.resource || {}).url,\n    notice: 'DEMO unsigned quote only. Automated signed purchasing requires a separate authorized integration.'\n  }\n}];"
+      },
+      "id": "parse-quote-1",
+      "name": "Parse x402 Quote (Amount & Network)",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [940, 300],
+      "notes": "Decodes PAYMENT-REQUIRED header to display amount_usdc and network. Does NOT sign or send funds."
     }
   ],
   "connections": {
@@ -74,6 +86,17 @@
           }
         ]
       ]
+    },
+    "Request x402 Challenge (Unsigned)": {
+      "main": [
+        [
+          {
+            "node": "Parse x402 Quote (Amount & Network)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
     }
   },
   "settings": {
@@ -81,6 +104,9 @@
   },
   "meta": {
     "vespera_batch_pricing": {
+      "demo_only": true,
+      "flow_label": "DEMO / Unsigned x402 Quote Flow",
+      "signed_purchase_note": "Automated signed purchasing requires a separate authorized integration with wallet guardrails.",
       "max_hooks_per_call": 20,
       "total_price_usdc": 0.03,
       "price_per_hook_at_20": 0.0015,

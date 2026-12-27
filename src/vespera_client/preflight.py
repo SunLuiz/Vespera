@@ -64,7 +64,18 @@ def check(client, recipient):
         if i == 3:
             require(json.loads(result["content"][0]["text"])["ok"] is True, "Discovery failed")
     print("Discovery OK | MCP OK |", catalog["operational_mode"])
-    require(catalog["operational_mode"] == "live_settled", "Paid channel unavailable")
+    active_paid_modes = {
+        "payment_enabled",
+        "settlement_verified",
+        "delivery_verified",
+        "commercial_validated",
+        "live_settled",
+    }
+    require(
+        catalog.get("operational_mode") in active_paid_modes
+        and catalog.get("commercial_lifecycle_state") != "SUSPENDED",
+        f"Paid channel unavailable (mode={catalog.get('operational_mode')})",
+    )
     validate(client.post(PATH, json={"hook": "Hoje vamos falar de vendas."}), recipient)
 
 
