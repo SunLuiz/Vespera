@@ -1,0 +1,91 @@
+{
+  "name": "Vespera HookScore Batch (20 openings -> $0.03 USDC on Base)",
+  "nodes": [
+    {
+      "parameters": {},
+      "id": "manual-trigger-1",
+      "name": "When clicking Execute Workflow",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [240, 300]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "hooks-json",
+              "name": "hooks",
+              "type": "array",
+              "value": "=[{\"id\":\"h01\",\"text\":\"Why do 90% of B2B demos fail in the first 20 seconds?\"},{\"id\":\"h02\",\"text\":\"Stop sending PDF proposals before checking these 3 numbers.\"},{\"id\":\"h03\",\"text\":\"Today we are going to talk about sales.\"},{\"id\":\"h04\",\"text\":\"I audited 180 public tenders — 1 line hid 245 licenses.\"},{\"id\":\"h05\",\"text\":\"3 pricing traps that cut agency margins in half.\"},{\"id\":\"h06\",\"text\":\"How to rank 20 video hooks for $0.03 total.\"},{\"id\":\"h07\",\"text\":\"Your AI agent gets HTTP 402. Here is what it should check.\"},{\"id\":\"h08\",\"text\":\"5 reasons cold emails land in spam before reply 1.\"},{\"id\":\"h09\",\"text\":\"Before recording a 10-minute video, test these openings.\"},{\"id\":\"h10\",\"text\":\"The exact checklist our editors use before filming.\"},{\"id\":\"h11\",\"text\":\"Why one agency tripled retention without changing cameras.\"},{\"id\":\"h12\",\"text\":\"Do not spend $50 on Meta Ads before this stop-loss check.\"},{\"id\":\"h13\",\"text\":\"How much does 1,000 API calls actually cost your client?\"},{\"id\":\"h14\",\"text\":\"This single mistake voids your bid in under 2 minutes.\"},{\"id\":\"h15\",\"text\":\"Welcome back to our weekly channel update.\"},{\"id\":\"h16\",\"text\":\"20 hooks compared in under 250ms — see which wins.\"},{\"id\":\"h17\",\"text\":\"Cut editing rework by testing hooks before the shoot.\"},{\"id\":\"h18\",\"text\":\"Here is what buyers actually read on line one.\"},{\"id\":\"h19\",\"text\":\"How to automate hook scoring inside n8n safely.\"},{\"id\":\"h20\",\"text\":\"One call, 20 ranked hooks, $0.0015 per opening.\"}]"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "set-hooks-1",
+      "name": "Prepare 20 Video Openings",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [460, 300]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.novalis.site/api/v1/402/skills/vespera.youtube_hookscore",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ hooks: $json.hooks }) }}",
+        "options": {
+          "response": {
+            "response": {
+              "neverError": true
+            }
+          }
+        }
+      },
+      "id": "http-402-challenge-1",
+      "name": "Request x402 Challenge (Unsigned)",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [700, 300],
+      "notes": "Returns HTTP 402 with PAYMENT-REQUIRED header ($0.03 USDC = 30000 micro-USDC on Base eip155:8453). Validate payTo & max amount ($0.03) before attaching PAYMENT-SIGNATURE."
+    }
+  ],
+  "connections": {
+    "When clicking Execute Workflow": {
+      "main": [
+        [
+          {
+            "node": "Prepare 20 Video Openings",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Prepare 20 Video Openings": {
+      "main": [
+        [
+          {
+            "node": "Request x402 Challenge (Unsigned)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "meta": {
+    "vespera_batch_pricing": {
+      "max_hooks_per_call": 20,
+      "total_price_usdc": 0.03,
+      "price_per_hook_at_20": 0.0015,
+      "network": "eip155:8453",
+      "merchant_catalog": "https://api.novalis.site/api/v1/402/catalog"
+    }
+  }
+}

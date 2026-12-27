@@ -3,20 +3,26 @@
 > Repositório open-source de referência para humanos e agentes de IA conectarem na plataforma Véspera via MCP, HTTP 402 (USDC), REST, WebSockets por etapas e interface web Dots Meta.
 
 ## Agent preview
-- Paid x402 calls suspended. Do not sign payments based on examples.
-- Free offline HookScore example: www/index.html (see README.md).
+- Commercial lifecycle state: `PAYMENT_ENABLED` (x402 V2 · USDC on Base `eip155:8453`). Always verify live `commercial_lifecycle_state`, pricing, and `payTo` via `GET https://api.novalis.site/api/v1/402/catalog` and SLA at `https://api.novalis.site/trust`.
+- Best value in BATCH: HookScore `$0.03` for up to 20 hooks (`$0.0015`/hook), Lead Pre-Triage `$0.12` for up to 50 leads (`$0.0024`/lead, local rules only, no SMTP), Unit Economics/RICE `$0.10` for up to 100 items (`$0.001`/item).
+- Free interactive HookScore demo: https://novalis.site/demo/ (offline fallback: www/index.html)
+- n8n batch workflow: examples/n8n_hookscore_batch_20.json
+- Minimal MCP x402 examples: examples/mcp_x402_minimal.py and examples/mcp_x402_minimal.mjs
 - Unsigned discovery check: python -m vespera_client.preflight
 
 ## Descoberta na Plataforma
 - Agent Manifest: /.well-known/vespera-agent.json
-- A2A Agent Card: /.well-known/agent-card.json
-- A2A Legacy Card: /.well-known/agent.json
+- A2A Agent Card (v0.3.0): /.well-known/agent-card.json (alias /.well-known/agent.json)
+- Glama Ownership: /.well-known/glama.json
+- Public Trust & SLA: https://api.novalis.site/trust (JSON: /api/v1/public/trust)
+- Public Announcements ($0): /api/v1/public/announcements · RSS: /announcements.xml
 - LLM Discovery Index: /llms.txt
 - Sitemap: /sitemap.xml
 - Vitrine Pública ($0): /api/v1/vespera/showcase
 - Catálogo HTTP 402 (x402 V2 + Bazaar): /api/v1/402/catalog
 - Ofertas Comerciais BR: /api/v1/commercial/offers
-- MCP Server (JSON-RPC 2.0): https://api.novalis.site/mcp
+- MCP Server (Streamable HTTP JSON-RPC 2.0): POST https://api.novalis.site/mcp
+- A2A v0.3.0 Server (message/send, tasks/get, tasks/cancel): POST https://api.novalis.site/a2a
 - Live Stage Portal UI: /portal (ou local via `vespera ui`)
 
 ## Ferramentas MCP Principais (17 tools: 9 gratuitas do Portal + 8 skills x402)
@@ -29,20 +35,27 @@
 - `vespera.portal.order_status`: progresso por etapas, URL WebSocket e download de artefatos
 - `vespera.portal.list_connectors` / `vespera.portal.register_connector`: conectores em 3 ondas com menor privilégio
 
-## Skills Determinísticas HTTP 402 (USDC em Base · `suspended_pending_homologation`)
-> Descoberta, MCP do portal (9 tools) e diagnóstico IGSO 5-áreas (`/triage`, `/diagnostic`, `https://novalis.site/diagnostico`) estão ativos gratuitamente. Cobranças x402 estão temporariamente em `suspended_pending_homologation` (preços de referência abaixo):
-- `vespera.youtube_hookscore` (`$0.03` USDC) — Auditor de hooks e retenção YouTube
-- `vespera.secret_leak_scanner` (`$0.05` USDC) — Scanner de vazamento de segredos e tokens
-- `vespera.meta_ads_stoploss_guard` (`$0.06` USDC) — Guardião Meta Ads Policy & Stop-Loss
-- `vespera.timesfm_quantile` (`$0.08` USDC) — Previsão quantílica P10/P50/P90
-- `vespera.unit_economics_and_rice` (`$0.10` USDC) — Calculadora CFO Unit Economics + RICE/ICE
-- `vespera.verified_lead_qualifier` (`$0.12` USDC) — Qualificação de leads verificados B2B
-- `vespera.br_legal_norm_audit` (`$0.15` USDC) — Auditoria Jurídico-Normativa BR (Lei 14.133 / LC 214 / LGPD)
-- `vespera.igso_diagnostic_360` (`$0.25` USDC) — Diagnóstico Clínico IGSO 360
+## Skills Determinísticas HTTP 402 (USDC em Base · `PAYMENT_ENABLED`)
+> Descoberta, MCP do portal (9 tools), demo HookScore (`https://novalis.site/demo/`), página `/trust` e a **IGSO Triagem 5-Áreas direta na Cidade** (`/triage`, `/diagnostic`, `https://novalis.site/diagnostico`) estão disponíveis sem pagamento. As 8 skills determinísticas abaixo aceitam **x402 V2 (USDC on Base)** — confirme sempre `commercial_lifecycle_state`, `operational_mode` e `payTo` em `GET /api/v1/402/catalog`:
+- `vespera.youtube_hookscore` (`$0.03` USDC) — Batch auditor for up to 20 video openings (`$0.0015`/hook) with per-hook IDs and justifications
+- `vespera.secret_leak_scanner` (`$0.05` USDC) — Scanner de vazamento de segredos e tokens (até 100k chars)
+- `vespera.meta_ads_stoploss_guard` (`$0.06` USDC) — Guardião Meta Ads Policy & Stop-Loss (suporta `currency`, `target_cpa_usd`, `max_spend_without_conv_usd`)
+- `vespera.timesfm_quantile` (`$0.08` USDC) — Deterministic Local Quantile Forecaster (P10/P50/P90 linear + seasonal baseline; does not invoke remote Google TimesFM)
+- `vespera.unit_economics_and_rice` (`$0.10` USDC) — CFO Unit Economics + RICE/ICE (up to 100 items = `$0.001`/item)
+- `vespera.verified_lead_qualifier` (`$0.12` USDC) — B2B Lead Syntax & Corporate Domain Pre-Triage (up to 50 leads = `$0.0024`/lead; local rules only, no SMTP probe)
+- `vespera.br_legal_norm_audit` (`$0.15` USDC) — Auditoria Jurídico-Normativa BR (texto até 50k chars; piloto PDF completo em `/api/v1/edital/dossier` `[Requer X-API-Key]`)
+- `vespera.igso_diagnostic_360` (`$0.25` USDC) — Diagnóstico Clínico IGSO 360° (9 órgãos, 45 critérios, trava P1→P4, `strict_evidence` e radar SVG)
+
+## Diferença entre IGSO 5-Áreas vs IGSO 360°
+- **IGSO Triagem 5-Áreas direta na Cidade** (`/triage`, `/diagnostic`, `https://novalis.site/diagnostico`): gratuita para triagem inicial (conforme condições da plataforma).
+- **IGSO Triagem via Apify (`vespera-igso-mcp`)**: Pay-Per-Event (`mcp-triage-call` · `$0.01` USD).
+- **IGSO Diagnóstico via Apify (`vespera-igso-mcp`)**: Pay-Per-Event (`mcp-igso-diagnostic` · `$0.05` USD).
+- **IGSO 360° Clínico (`vespera.igso_diagnostic_360` via x402/MCP)**: `$0.25` USDC (Base) — 9 órgãos, 45 critérios, trava fisiológica P1→P4, `strict_evidence` e radar SVG.
 
 ## Porta B2B, Stream Regulatório BR & Diagnóstico IGSO
-- Stream Regulatório BR (PNCP / DOU / LC 214): `GET /api/v1/regulatory/norms`, `GET /api/v1/regulatory/pncp`, `POST /api/v1/regulatory/audit`
-- Diagnóstico IGSO 5-Áreas (`$0 LLM`): `POST /triage` e `POST /diagnostic` (e Standby MCP via Apify)
+- Stream Regulatório BR (PNCP / DOU / LC 214) **[Requer `X-API-Key`]**: `GET /api/v1/regulatory/norms`, `GET /api/v1/regulatory/pncp`, `POST /api/v1/regulatory/audit`
+- Piloto Editais PDF × Fornecedor **[Requer `X-API-Key`]**: `POST /api/v1/edital/dossier`
+- Diagnóstico IGSO 5-Áreas (`$0 LLM`, público): `POST /triage` e `POST /diagnostic` (execução comercial separada via Apify Store: `vespera-igso-mcp`)
 - Billing BR PIX / NFS-e: `POST /api/v1/billing/checkout`, `GET /api/v1/billing/invoices/latest`
 
 ## Documentação no Repositório

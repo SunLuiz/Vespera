@@ -4,14 +4,34 @@
 
 ---
 
-## Agent preview · HookScore
+## Agent preview · HookScore (Batch up to 20 = $0.0015/hook)
 
-Rank video openings before production with `vespera.youtube_hookscore`. The interactive
-demo is free and runs directly in your browser (zero install, no wallet or API key):
-**https://novalis.site/demo/**. Paid calls are suspended pending settlement verification.
+Rank **up to 20 video openings in one call for `$0.03` USDC on Base** (`$0.0015`/opening — 25% below per-item pricing at full batch) with `vespera.youtube_hookscore`. Every opening keeps its ID and returns 5 retention scores + justifications.
+The interactive demo is free directly in your browser (zero install, no wallet or API key): **https://novalis.site/demo/**.
+
+- **Commercial lifecycle status (single source of truth):** `PAYMENT_ENABLED` (x402 V2 active on Base `eip155:8453`, USDC). Always verify live status, pricing, and merchant `payTo` via `GET https://api.novalis.site/api/v1/402/catalog` and uptime/latency via **`https://api.novalis.site/trust`** before signing any payment.
+- **Batch pricing highlights:**
+  - `vespera.youtube_hookscore`: `$0.03` for up to 20 hooks (`$0.0015`/hook; 1 hook = `$0.03`, 15 hooks = `$0.002`/hook, 20 hooks = `$0.0015`/hook)
+  - `vespera.verified_lead_qualifier`: `$0.12` for up to 50 leads (`$0.0024`/lead — local syntax/domain pre-triage, no live SMTP probe)
+  - `vespera.unit_economics_and_rice`: `$0.10` for up to 100 backlog items (`$0.001`/item)
+- **Ready-to-import n8n workflow (20 hooks batch):** [examples/n8n_hookscore_batch_20.json](examples/n8n_hookscore_batch_20.json)
 
 Offline alternative: run `python -m http.server 8765 --bind 127.0.0.1 --directory www`
 from this repository and visit http://127.0.0.1:8765/.
+
+### Fastest path for AI agents (MCP, A2A v0.3.0 & HTTP 402)
+
+| Channel | Endpoint | Best for |
+|---|---|---|
+| **MCP (Streamable HTTP)** | `POST https://api.novalis.site/mcp` | Tool discovery (`tools/list`), free portal tools & paid x402 V2 calls via `_meta["x402/payment"]` |
+| **A2A v0.3.0** | `POST https://api.novalis.site/a2a` | `message/send`, `tasks/get`, `tasks/cancel`, `agent/getAuthenticatedExtendedCard` |
+| **REST HTTP 402** | `POST https://api.novalis.site/api/v1/402/skills/{skill_id}` | Direct stateless calls with `PAYMENT-SIGNATURE` header (invalid payloads return 400/422 before charging) |
+| **Live catalog & status** | `GET https://api.novalis.site/api/v1/402/catalog` | Current `commercial_lifecycle_state`, `operational_mode`, pricing and schemas |
+| **Public Trust & SLA** | `GET https://api.novalis.site/trust` | Historical uptime, median/p95 latency, verified deliveries and refund policy |
+
+Minimal runnable examples (unsigned challenge by default, optional payment via env var):
+- Python: [examples/mcp_x402_minimal.py](examples/mcp_x402_minimal.py)
+- Node.js 18+ (zero dependencies): [examples/mcp_x402_minimal.mjs](examples/mcp_x402_minimal.mjs)
 
 Quick unsigned MCP check (`curl`):
 
@@ -23,9 +43,8 @@ curl -sS -X POST https://api.novalis.site/mcp \
 
 See [sample inputs and scores](docs/hookscore-preview.md).
 After installation, run `python -m vespera_client.preflight` for unsigned discovery.
-The check stops on suspended sales. For a live challenge supply `--recipient`
-with the independently verified public merchant address. Never enter a private key.
-The check does not transfer funds or verify settlement.
+For a live challenge supply `--recipient` with the independently verified public merchant
+address. Never enter a private key. The check does not transfer funds or verify settlement.
 
 ## O que é a Véspera?
 
