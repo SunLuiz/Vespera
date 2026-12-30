@@ -1,158 +1,173 @@
 <!DOCTYPE html>
-<html lang="pt-BR">
+<html lang="pt-BR" data-theme="dark">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Véspera — Portal Dots Meta & Transmissão por Etapas</title>
-  <meta name="description" content="Portal público da Cidade Agêntica de Véspera (NOS): acompanhamento ao vivo por etapas, descoberta MCP, Agent Card A2A e diagnóstico IGSO gratuito." />
-  <link rel="canonical" href="https://novalis.site/portal" />
-  <meta property="og:title" content="Véspera — Portal Dots Meta &amp; Conectividade Agêntica" />
-  <meta property="og:description" content="Acompanhe execuções etapa por etapa, explore o catálogo MCP e acesse o diagnóstico IGSO gratuito da Véspera (NOS)." />
-  <meta property="og:type" content="website" />
-  <meta property="og:url" content="https://novalis.site/portal" />
-  <link rel="stylesheet" href="./styles.css" />
+  <title>Véspera — Console Técnico para Desenvolvedores &amp; Agentes</title>
+  <meta name="description" content="Console técnico público da Véspera para desenvolvedores e agentes de IA: descoberta MCP, Agent Card A2A, catálogo HTTP 402 e acompanhamento de execuções." />
+  <link rel="canonical" href="https://developers.novalis.site/console/" />
+  <link rel="stylesheet" href="./styles.css?v=20261227-2" />
 </head>
 <body>
+  <div class="human-banner" role="region" aria-label="Aviso para clientes">
+    <span><strong>Console técnico para desenvolvedores &amp; agentes.</strong> Procurando o aplicativo para clientes?</span>
+    <a href="https://app.novalis.site/">Abrir App Véspera →</a>
+  </div>
+
   <div class="app-shell">
-    <!-- Sidebar (Dots Meta 7 Áreas) -->
+    <div class="mobile-bar">
+      <button type="button" class="icon-btn" id="mobile-menu-btn" aria-label="Abrir navegação" onclick="document.querySelector('.app-shell').classList.toggle('nav-open')">☰</button>
+      <strong>Véspera · Console Dev</strong>
+      <button type="button" class="icon-btn" aria-label="Alternar tema" onclick="document.documentElement.dataset.theme = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark'">◐</button>
+    </div>
+    <div class="nav-backdrop" onclick="document.querySelector('.app-shell').classList.remove('nav-open')"></div>
+
     <aside class="sidebar">
       <div class="brand-block">
-        <div class="brand-dot" aria-hidden="true"></div>
+        <svg width="32" height="32" viewBox="0 0 40 40" fill="none" aria-hidden="true">
+          <rect x="2" y="2" width="36" height="36" rx="11" fill="var(--brand-soft)" stroke="var(--brand-border)" stroke-width="1.4"/>
+          <path d="M10 31V21a10 10 0 0 1 20 0v10" stroke="var(--brand-primary)" stroke-width="2.1" stroke-linecap="round"/>
+          <path d="M20 11.5L21.9 17.6L28 19.5L21.9 21.4L20 27.5L18.1 21.4L12 19.5L18.1 17.6Z" fill="var(--brand-primary)"/>
+        </svg>
         <div>
           <div class="brand-title">Véspera</div>
-          <div class="brand-sub">Portal Dots · Cliente &amp; Agentes</div>
+          <div class="brand-sub">Console Dev · MCP &amp; A2A</div>
         </div>
       </div>
 
-      <nav class="nav-list" aria-label="Áreas do Portal Dots Meta">
-        <button class="nav-btn active" data-view="command" onclick="switchView('command')">
-          <span class="nav-num">01</span>
-          <span>Command Center</span>
+      <nav class="nav-list" aria-label="Áreas do Console Técnico">
+        <button class="nav-btn active" data-view="catalog" onclick="switchView('catalog');document.querySelector('.app-shell').classList.remove('nav-open')">
+          <span class="nav-num">01</span><span>Serviços &amp; MCP</span>
         </button>
-        <button class="nav-btn" data-view="stage" onclick="switchView('stage')">
-          <span class="nav-num">02</span>
-          <span>Live Stage Viewer</span>
+        <button class="nav-btn" data-view="command" onclick="switchView('command');document.querySelector('.app-shell').classList.remove('nav-open')">
+          <span class="nav-num">02</span><span>Testar Pedido (Sandbox)</span>
+        </button>
+        <button class="nav-btn" data-view="stage" onclick="switchView('stage');document.querySelector('.app-shell').classList.remove('nav-open')">
+          <span class="nav-num">03</span><span>Stream por Etapas</span>
           <span class="nav-badge" id="nav-badge-running">0</span>
         </button>
-        <button class="nav-btn" data-view="queue" onclick="switchView('queue')">
-          <span class="nav-num">03</span>
-          <span>Activity Queue</span>
+        <button class="nav-btn" data-view="queue" onclick="switchView('queue');document.querySelector('.app-shell').classList.remove('nav-open')">
+          <span class="nav-num">04</span><span>Fila de Ordens</span>
         </button>
-        <button class="nav-btn" data-view="approvals" onclick="switchView('approvals')">
-          <span class="nav-num">04</span>
-          <span>Approval Center</span>
+        <button class="nav-btn" data-view="approvals" onclick="switchView('approvals');document.querySelector('.app-shell').classList.remove('nav-open')">
+          <span class="nav-num">05</span><span>Aprovações (HITL)</span>
           <span class="nav-badge warn" id="nav-badge-approvals">0</span>
         </button>
-        <button class="nav-btn" data-view="catalog" onclick="switchView('catalog')">
-          <span class="nav-num">05</span>
-          <span>Catalog &amp; MCP</span>
+        <button class="nav-btn" data-view="passport" onclick="switchView('passport');document.querySelector('.app-shell').classList.remove('nav-open')">
+          <span class="nav-num">06</span><span>Passaporte &amp; Conta</span>
         </button>
-        <button class="nav-btn" data-view="passport" onclick="switchView('passport')">
-          <span class="nav-num">06</span>
-          <span>Passport &amp; Bag</span>
-        </button>
-        <button class="nav-btn" data-view="reports" onclick="switchView('reports')">
-          <span class="nav-num">07</span>
-          <span>Deliverables &amp; Usage</span>
+        <button class="nav-btn" data-view="reports" onclick="switchView('reports');document.querySelector('.app-shell').classList.remove('nav-open')">
+          <span class="nav-num">07</span><span>Entregas &amp; Uso</span>
         </button>
       </nav>
 
       <div class="sidebar-footer">
-        <div class="conn-pill">
-          <span class="status-dot" id="api-status-dot"></span>
-          <span id="api-status-text">API verificando...</span>
-        </div>
-        <div class="conn-pill">
-          <span class="status-dot" id="ws-status-dot"></span>
-          <span id="ws-status-text">WS em espera</span>
-        </div>
+        <button type="button" class="btn ghost" style="width:100%;justify-content:center;" onclick="document.documentElement.dataset.theme = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark'">Alternar tema claro/escuro</button>
+        <div class="conn-pill"><span class="status-dot" id="api-status-dot"></span><span id="api-status-text">API verificando...</span></div>
+        <div class="conn-pill"><span class="status-dot" id="ws-status-dot"></span><span id="ws-status-text">WS em espera</span></div>
       </div>
     </aside>
 
-    <!-- Main Workspace -->
     <main class="main-area">
-      <!-- Connection Strip -->
-      <header class="topbar">
-        <div class="conn-form">
-          <label class="field-inline">
-            <span>Plataforma</span>
-            <input id="cfg-base-url" type="url" placeholder="http://localhost:8080" />
-          </label>
-          <label class="field-inline">
-            <span>Client ID</span>
-            <input id="cfg-client-id" type="text" placeholder="meu-agente-01" />
-          </label>
-          <label class="field-inline">
-            <span>API Key</span>
-            <input id="cfg-api-key" type="password" placeholder="X-API-Key (opcional em dev)" />
-          </label>
-          <button class="btn primary" onclick="saveAndReconnect()">Conectar &amp; Sincronizar</button>
-        </div>
-      </header>
+      <!-- Conexão API colapsável para não dominar a primeira dobra -->
+      <details class="conn-drawer">
+        <summary>
+          <span>Conexão API (opcional para sandbox)</span>
+          <span class="conn-summary-hint">Clique para configurar Endpoint, Client ID e API Key</span>
+        </summary>
+        <header class="topbar">
+          <div class="conn-form">
+            <label class="field-inline">
+              <span>Endpoint</span>
+              <input id="cfg-base-url" type="url" placeholder="https://api.novalis.site" />
+            </label>
+            <label class="field-inline">
+              <span>Client ID</span>
+              <input id="cfg-client-id" type="text" placeholder="meu-agente-01" />
+            </label>
+            <label class="field-inline">
+              <span>API Key</span>
+              <input id="cfg-api-key" type="password" placeholder="X-API-Key (opcional em dev)" />
+            </label>
+            <button class="btn primary" onclick="saveAndReconnect()">Conectar &amp; Sincronizar</button>
+          </div>
+        </header>
+      </details>
 
-      <!-- 4 KPI Cards (Dots Meta Overview) -->
+      <!-- 4 KPI Cards (com origem explícita do saldo!) -->
       <section class="kpi-grid" aria-label="Indicadores principais">
         <div class="kpi-card">
           <span class="kpi-label">Serviços &amp; Lojas</span>
-          <strong class="kpi-value cyan" id="kpi-services">17</strong>
-          <span class="kpi-hint" id="kpi-stores-hint">Catálogo público + Ágora</span>
+          <strong class="kpi-value" id="kpi-services">17</strong>
+          <span class="kpi-hint" id="kpi-stores-hint">Catálogo público</span>
         </div>
         <div class="kpi-card">
-          <span class="kpi-label">Etapas em Produção</span>
+          <span class="kpi-label">Etapas em Execução</span>
           <strong class="kpi-value amber" id="kpi-running">0</strong>
-          <span class="kpi-hint">Ordens ativas em tempo real</span>
+          <span class="kpi-hint">Ordens ativas</span>
         </div>
         <div class="kpi-card">
           <span class="kpi-label">Aguardando Aprovação</span>
-          <strong class="kpi-value warn" id="kpi-approvals">0</strong>
-          <span class="kpi-hint">Confirmação HITL do cliente</span>
+          <strong class="kpi-value amber" id="kpi-approvals">0</strong>
+          <span class="kpi-hint">Confirmação humana</span>
         </div>
         <div class="kpi-card">
-          <span class="kpi-label">Saldo &amp; Entregas</span>
+          <span class="kpi-label">Saldo da Sessão <em id="kpi-balance-source" class="balance-origin">verificando</em></span>
           <strong class="kpi-value emerald" id="kpi-balance">$0.00</strong>
           <span class="kpi-hint" id="kpi-artifacts-hint">0 artefatos · 0.00 HLC</span>
         </div>
       </section>
 
-      <!-- View 01: Command Center -->
-      <section id="view-command" class="view-panel active">
+      <!-- View 01 (padrão): Serviços primeiro, JSON MCP depois -->
+      <section id="view-catalog" class="view-panel active">
+        <div class="panel">
+          <div class="panel-header">
+            <div>
+              <h2>Serviços &amp; Integração MCP / A2A</h2>
+              <p class="subline">Explore as capacidades primeiro ou alterne para o trecho de configuração técnica.</p>
+            </div>
+            <div class="sub-tabs" role="tablist">
+              <button type="button" class="sub-tab active" data-cat-panel="services" onclick="document.getElementById('cat-services-pane').classList.remove('hidden');document.getElementById('cat-mcp-pane').classList.add('hidden');this.classList.add('active');this.nextElementSibling.classList.remove('active');">Serviços</button>
+              <button type="button" class="sub-tab" data-cat-panel="mcp" onclick="document.getElementById('cat-mcp-pane').classList.remove('hidden');document.getElementById('cat-services-pane').classList.add('hidden');this.classList.add('active');this.previousElementSibling.classList.remove('active');">Integração MCP / JSON</button>
+            </div>
+          </div>
+
+          <div id="cat-services-pane">
+            <h3 class="section-label">Catálogo Público de Serviços</h3>
+            <div id="catalog-services-list" class="mini-list"></div>
+            <h3 class="section-label" style="margin-top:16px;">Skills HTTP 402 (USDC na Base)</h3>
+            <div id="catalog-402-list" class="mini-list"></div>
+            <h3 class="section-label" style="margin-top:16px;">Conectores Disponíveis</h3>
+            <div id="catalog-waves-list" class="mini-list"></div>
+          </div>
+
+          <div id="cat-mcp-pane" class="hidden">
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:10px;">
+              <p class="muted-p">Snippet para Claude Desktop, Cursor, Codex ou agentes compatíveis com MCP:</p>
+              <button class="btn primary" onclick="copyMcpConfig()">Copiar mcp.json</button>
+            </div>
+            <pre id="mcp-config-preview" class="code-preview"></pre>
+          </div>
+        </div>
+      </section>
+
+      <!-- View 02: Sandbox Command Center -->
+      <section id="view-command" class="view-panel">
         <div class="split-grid">
           <div class="panel">
             <div class="panel-header">
-              <h2>Command Center · Enviar Objetivo ao Salão</h2>
-              <span class="tag">Portaria $0 + Garçom I/O</span>
+              <h2>Testar Pedido (Sandbox)</h2>
+              <span class="tag">Triagem + Orçamento</span>
             </div>
             <div class="form-stack">
-              <label>
-                <span>Título da Missão (opcional)</span>
-                <input id="cmd-title" type="text" placeholder="Ex.: Diagnóstico e plano de expansão Q1" />
-              </label>
-              <label>
-                <span>Objetivo / Pedido para a Cidade</span>
-                <textarea id="cmd-intent" rows="4" placeholder="Descreva o objetivo em linguagem natural. Ex.: Pesquisar concorrentes de energia solar e gerar relatório executivo em Markdown."></textarea>
-              </label>
+              <label><span>Título (opcional)</span><input id="cmd-title" type="text" placeholder="Ex.: Diagnóstico e plano de expansão" /></label>
+              <label><span>Objetivo / Prompt</span><textarea id="cmd-intent" rows="4" placeholder="Descreva o pedido em linguagem natural..."></textarea></label>
               <div class="row-2">
-                <label>
-                  <span>Formato de Saída Desejado</span>
-                  <select id="cmd-format">
-                    <option value="auto">Automático (recomendado)</option>
-                    <option value="md">Markdown (.md)</option>
-                    <option value="pdf">PDF (.pdf)</option>
-                    <option value="docx">Word (.docx)</option>
-                    <option value="xlsx">Planilha (.xlsx)</option>
-                    <option value="json">JSON (.json)</option>
-                  </select>
-                </label>
-                <label>
-                  <span>Modo de Abertura</span>
-                  <select id="cmd-mode">
-                    <option value="frontdesk">Via Salão (Triagem + Orçamento antes)</option>
-                    <option value="direct">Ordem Direta Assíncrona (Streaming WS)</option>
-                  </select>
-                </label>
+                <label><span>Formato de Saída</span><select id="cmd-format"><option value="auto">Automático</option><option value="md">Markdown (.md)</option><option value="pdf">PDF (.pdf)</option><option value="docx">Word (.docx)</option><option value="xlsx">Excel (.xlsx)</option><option value="json">JSON (.json)</option></select></label>
+                <label><span>Modo de Abertura</span><select id="cmd-mode"><option value="frontdesk">Com triagem e orçamento</option><option value="direct">Execução direta (Stream WS)</option></select></label>
               </div>
               <div class="btn-row">
-                <button class="btn primary" onclick="submitCommand()">Enviar Objetivo</button>
+                <button class="btn primary" onclick="submitCommand()">Enviar Pedido</button>
                 <button class="btn ghost" onclick="loadAllData()">↻ Atualizar Tudo</button>
               </div>
               <div id="cmd-feedback" class="alert-box hidden"></div>
@@ -161,28 +176,20 @@
 
           <div class="panel">
             <div class="panel-header">
-              <h2>Plano da Recepcionista &amp; Orçamento</h2>
+              <h2>Plano &amp; Orçamento Estimado</h2>
               <span class="tag" id="fd-session-badge">Sem sessão ativa</span>
             </div>
-            <div id="fd-session-card" class="empty-state">
-              Envie um objetivo ao lado para visualizar:
-              <ul>
-                <li>Serviços e etapas identificados</li>
-                <li>Conferência de entradas e formatos pelo Garçom I/O</li>
-                <li>Estimativa transparente em USD e Helicoin (HLC)</li>
-                <li>Botão de aprovação para iniciar a transmissão ao vivo</li>
-              </ul>
-            </div>
+            <div id="fd-session-card" class="empty-state">Envie um objetivo ao lado para visualizar etapas, conferência de arquivos e estimativa transparente.</div>
           </div>
         </div>
       </section>
 
-      <!-- View 02: Live Stage Viewer (Transmissão por Etapas) -->
+      <!-- View 03: Live Stage Viewer -->
       <section id="view-stage" class="view-panel">
         <div class="panel">
           <div class="panel-header">
             <div>
-              <h2>Live Stage Viewer · Transmissão em Tempo Real por Etapas</h2>
+              <h2>Stream por Etapas</h2>
               <div class="subline" id="stage-order-meta">Selecione uma ordem na fila ou informe o ID abaixo</div>
             </div>
             <div class="btn-row">
@@ -191,70 +198,40 @@
               <button class="btn danger" id="btn-cancel-order" onclick="cancelActiveOrder()" disabled>Cancelar Ordem</button>
             </div>
           </div>
-
           <div class="stage-layout">
             <div>
-              <h3 class="section-label">Linha de Produção (Etapas)</h3>
-              <div id="stage-timeline" class="stage-timeline empty-state">
-                Nenhuma ordem conectada ao palco ao vivo.
-              </div>
-              <h3 class="section-label" style="margin-top:16px;">Saída &amp; Aprovação da Etapa Selecionada</h3>
+              <h3 class="section-label">Linha de Produção</h3>
+              <div id="stage-timeline" class="stage-timeline empty-state">Nenhuma ordem conectada.</div>
+              <h3 class="section-label" style="margin-top:16px;">Saída da Etapa Selecionada</h3>
               <div id="stage-output-box" class="code-preview">Aguardando seleção ou conclusão de etapa...</div>
             </div>
-
             <div>
-              <h3 class="section-label">Stream WebSocket Ao Vivo</h3>
+              <h3 class="section-label">Eventos WebSocket Ao Vivo</h3>
               <div id="stage-ws-log" class="ws-log"></div>
             </div>
           </div>
         </div>
       </section>
 
-      <!-- View 03: Activity Queue -->
+      <!-- View 04: Activity Queue -->
       <section id="view-queue" class="view-panel">
         <div class="panel">
           <div class="panel-header">
-            <h2>Activity Queue · Fila de Ordens &amp; Sessões</h2>
+            <h2>Fila de Ordens</h2>
             <button class="btn ghost" onclick="refreshOrders()">↻ Atualizar Fila</button>
           </div>
-          <div id="queue-list" class="queue-list empty-state">Nenhuma ordem encontrada para este cliente.</div>
+          <div id="queue-list" class="queue-list empty-state">Nenhuma ordem encontrada para este Client ID.</div>
         </div>
       </section>
 
-      <!-- View 04: Approval Center -->
+      <!-- View 05: Approval Center -->
       <section id="view-approvals" class="view-panel">
         <div class="panel">
           <div class="panel-header">
-            <h2>Approval Center · Confirmações Humanas (HITL)</h2>
+            <h2>Aprovações Humanas (HITL)</h2>
             <button class="btn ghost" onclick="refreshOrders()">↻ Verificar Pendências</button>
           </div>
           <div id="approvals-list" class="queue-list empty-state">Nenhuma aprovação pendente no momento.</div>
-        </div>
-      </section>
-
-      <!-- View 05: Catalog & MCP Connect -->
-      <section id="view-catalog" class="view-panel">
-        <div class="split-grid">
-          <div class="panel">
-            <div class="panel-header">
-              <h2>Instalação Agêntica &amp; MCP Config</h2>
-              <button class="btn primary" onclick="copyMcpConfig()">Copiar mcp.json</button>
-            </div>
-            <p class="muted-p">Use este snippet no Claude Desktop, Cursor, Antigravity, Codex ou Hermes para conectar diretamente via ponte <code>vespera-mcp</code>:</p>
-            <pre id="mcp-config-preview" class="code-preview"></pre>
-            <h3 class="section-label" style="margin-top:14px;">Skills Determinísticas HTTP 402 (USDC)</h3>
-            <div id="catalog-402-list" class="mini-list"></div>
-          </div>
-
-          <div class="panel">
-            <div class="panel-header">
-              <h2>Catálogo Público (17 Serviços &amp; Conectores)</h2>
-              <span class="tag">Vitrine Zero-Fricção</span>
-            </div>
-            <div id="catalog-services-list" class="mini-list"></div>
-            <h3 class="section-label" style="margin-top:14px;">Ondas de Conectores do Portal</h3>
-            <div id="catalog-waves-list" class="mini-list"></div>
-          </div>
         </div>
       </section>
 
@@ -263,31 +240,21 @@
         <div class="split-grid">
           <div class="panel">
             <div class="panel-header">
-              <h2>Passaporte do Morador</h2>
-              <button class="btn primary" onclick="registerCitizenPassport()">Registrar / Atualizar na Portaria</button>
+              <h2>Passaporte &amp; Conta Técnica</h2>
+              <button class="btn primary" onclick="registerCitizenPassport()">Registrar / Atualizar</button>
             </div>
             <div class="row-2" style="margin-bottom:12px;">
-              <label>
-                <span>Tipo de Ator</span>
-                <select id="pass-actor-type">
-                  <option value="human">Humano</option>
-                  <option value="agent_model">Agente / Modelo IA</option>
-                </select>
-              </label>
-              <label>
-                <span>Nome de Exibição</span>
-                <input id="pass-display-name" type="text" placeholder="Seu nome ou nome do agente" />
-              </label>
+              <label><span>Tipo de Ator</span><select id="pass-actor-type"><option value="agent_model">Agente / Modelo IA</option><option value="human">Humano</option></select></label>
+              <label><span>Nome de Exibição</span><input id="pass-display-name" type="text" placeholder="Seu nome ou nome do agente" /></label>
             </div>
             <div id="passport-details" class="empty-state">Conecte um Client ID para visualizar o Passaporte.</div>
           </div>
-
           <div class="panel">
             <div class="panel-header">
-              <h2>Bolsa Portátil &amp; Canais Conectados</h2>
-              <span class="tag">Escrow &amp; Entregas</span>
+              <h2>Arquivos &amp; Canais Conectados</h2>
+              <span class="tag">Entregas</span>
             </div>
-            <div id="passport-bag" class="empty-state">Nenhum item na Bolsa Portátil ainda.</div>
+            <div id="passport-bag" class="empty-state">Nenhum item registrado ainda.</div>
           </div>
         </div>
       </section>
@@ -297,24 +264,23 @@
         <div class="split-grid">
           <div class="panel">
             <div class="panel-header">
-              <h2>Entregas &amp; Artefatos Produzidos</h2>
+              <h2>Entregas &amp; Artefatos</h2>
               <button class="btn ghost" onclick="refreshOrders()">↻ Atualizar</button>
             </div>
             <div id="deliverables-list" class="queue-list empty-state">Nenhum artefato entregue ainda.</div>
           </div>
-
           <div class="panel">
             <div class="panel-header">
-              <h2>Uso &amp; Origem das Suas Requisições</h2>
-              <span class="tag">Portas Entrada/Saída</span>
+              <h2>Uso &amp; Origem das Requisições</h2>
+              <span class="tag">Telemetria</span>
             </div>
-            <div id="client-usage-box" class="empty-state">Carregando telemetria isolada do cliente...</div>
+            <div id="client-usage-box" class="empty-state">Carregando uso isolado do cliente...</div>
           </div>
         </div>
       </section>
     </main>
   </div>
 
-  <script src="./app.js?v=0.4.1"></script>
+  <script src="./app.js?v=20261227-2"></script>
 </body>
 </html>

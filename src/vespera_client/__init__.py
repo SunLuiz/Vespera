@@ -2,4 +2,4 @@
 from vespera_client.client import VesperaAPIError, VesperaClient
 
 __all__ = ["VesperaAPIError", "VesperaClient"]
-__version__ = "0.1.0"
+__version__ = "0.5.0"

@@ -4,7 +4,8 @@
 
 ## Agent preview
 - Commercial lifecycle state: `PAYMENT_ENABLED` (x402 V2 · USDC on Base `eip155:8453`). Always verify live `commercial_lifecycle_state`, pricing, and `payTo` via `GET https://api.novalis.site/api/v1/402/catalog` and SLA at `https://api.novalis.site/trust`.
-- Best value in BATCH: HookScore `$0.03` for up to 20 hooks (`$0.0015`/hook), Lead Pre-Triage `$0.12` for up to 50 leads (`$0.0024`/lead, local rules only, no SMTP), Unit Economics/RICE `$0.10` for up to 100 items (`$0.001`/item).
+- Brazilian Regulatory & B2G Specialization: `vespera.br_legal_norm_audit` (`$0.15` USDC, Lei 14.133/2021, LC 214/2025, revoked BR norms, IBGE CNAE) + Assisted B2G Pre-Billing Pilot (`https://novalis.site/prefaturamento-b2g`).
+- Per-execution x402 pricing (USDC on Base): HookScore `$0.03` USDC per execution (up to 20 hooks; equiv. `$0.0015`/hook only on a full batch of 20), Lead Pre-Triage `$0.12` USDC per execution (up to 50 leads, local rules only, no SMTP; equiv. `$0.0024`/lead only on a full batch of 50), Unit Economics/RICE `$0.10` USDC per execution (up to 100 items; equiv. `$0.001`/item only on a full batch of 100).
 - Free interactive HookScore demo: https://novalis.site/demo/ (offline fallback: www/index.html)
 - n8n batch workflow: examples/n8n_hookscore_batch_20.json
 - Minimal MCP x402 examples: examples/mcp_x402_minimal.py and examples/mcp_x402_minimal.mjs
@@ -37,12 +38,12 @@
 
 ## Skills Determinísticas HTTP 402 (USDC em Base · `PAYMENT_ENABLED`)
 > Descoberta, MCP do portal (9 tools), demo HookScore (`https://novalis.site/demo/`), página `/trust` e a **IGSO Triagem 5-Áreas direta na Cidade** (`/triage`, `/diagnostic`, `https://novalis.site/diagnostico`) estão disponíveis sem pagamento. As 8 skills determinísticas abaixo aceitam **x402 V2 (USDC on Base)** — confirme sempre `commercial_lifecycle_state`, `operational_mode` e `payTo` em `GET /api/v1/402/catalog`:
-- `vespera.youtube_hookscore` (`$0.03` USDC) — Batch auditor for up to 20 video openings (`$0.0015`/hook) with per-hook IDs and justifications
+- `vespera.youtube_hookscore` (`$0.03` USDC per execution) — Batch auditor for 1 to 20 video openings (equiv. `$0.0015`/hook only on a full batch of 20) with per-hook IDs and justifications
 - `vespera.secret_leak_scanner` (`$0.05` USDC) — Scanner de vazamento de segredos e tokens (até 100k chars)
 - `vespera.meta_ads_stoploss_guard` (`$0.06` USDC) — Guardião Meta Ads Policy & Stop-Loss (suporta `currency`, `target_cpa_usd`, `max_spend_without_conv_usd`)
 - `vespera.timesfm_quantile` (`$0.08` USDC) — Deterministic Local Quantile Forecaster (P10/P50/P90 linear + seasonal baseline; does not invoke remote Google TimesFM)
-- `vespera.unit_economics_and_rice` (`$0.10` USDC) — CFO Unit Economics + RICE/ICE (up to 100 items = `$0.001`/item)
-- `vespera.verified_lead_qualifier` (`$0.12` USDC) — B2B Lead Syntax & Corporate Domain Pre-Triage (up to 50 leads = `$0.0024`/lead; local rules only, no SMTP probe)
+- `vespera.unit_economics_and_rice` (`$0.10` USDC per execution) — CFO Unit Economics + RICE/ICE for up to 100 items (equiv. `$0.001`/item only on a full batch of 100)
+- `vespera.verified_lead_qualifier` (`$0.12` USDC per execution) — B2B Lead Syntax & Corporate Domain Pre-Triage for 1 to 50 leads (equiv. `$0.0024`/lead only on a full batch of 50; local rules only, no SMTP probe)
 - `vespera.br_legal_norm_audit` (`$0.15` USDC) — Auditoria Jurídico-Normativa BR (texto até 50k chars; piloto PDF completo em `/api/v1/edital/dossier` `[Requer X-API-Key]`)
 - `vespera.igso_diagnostic_360` (`$0.25` USDC) — Diagnóstico Clínico IGSO 360° (9 órgãos, 45 critérios, trava P1→P4, `strict_evidence` e radar SVG)
 

@@ -32,7 +32,7 @@ function renderHookComparison(ranked, noteText) {
       const score = Number(item.verdict_score || 0);
       const pct = Math.max(2, Math.min(100, Math.round(score)));
       const label = idx === 0 ? "Vencedora" : `Alternativa ${idx + 1}`;
-      const barColor = idx === 0 ? "#22c55e" : "#64748b";
+      const barColor = idx === 0 ? "#0F9D75" : "#8C7D92";
       const d = item.dimensions || item.scores || {};
       const dimsHtml = [
         ["Especificidade", d.specificity ?? item.specificity],
@@ -47,16 +47,16 @@ function renderHookComparison(ranked, noteText) {
 
       const hookText = item.hook || item.text || "";
       const tip = Array.isArray(item.recommendations) && item.recommendations.length
-        ? `<div style="margin-top:6px; font-size:0.84rem; color:#93c5fd;">Dica: ${escapeHtml(item.recommendations[0])}</div>`
+        ? `<div style="margin-top:6px; font-size:0.84rem; color:#973E68;">Dica: ${escapeHtml(item.recommendations[0])}</div>`
         : "";
 
       return `
-        <div style="padding:12px; border-radius:10px; background:#0f1520; border:1px solid ${idx === 0 ? "#1f6f43" : "#263244"};">
+        <div style="padding:14px; border-radius:12px; background:#FFFFFF; border:1px solid ${idx === 0 ? "#0F9D75" : "#EAE3E9"};">
           <div style="display:flex; justify-content:space-between; gap:10px; align-items:center; flex-wrap:wrap;">
             <strong>${label} · ${score.toFixed(1)}/100 ${item.grade ? `(${escapeHtml(item.grade)})` : ""}</strong>
           </div>
-          <div style="margin:6px 0 8px; color:#e6edf7;">"${escapeHtml(hookText)}"</div>
-          <div style="width:100%; height:10px; border-radius:999px; background:#1e293b; overflow:hidden;">
+          <div style="margin:6px 0 8px; color:#1C181F;">"${escapeHtml(hookText)}"</div>
+          <div style="width:100%; height:10px; border-radius:999px; background:#F4EFF3; overflow:hidden;">
             <div style="width:${pct}%; height:100%; background:${barColor};"></div>
           </div>
           ${dimsHtml ? `<div style="display:flex; gap:6px; flex-wrap:wrap; margin-top:8px;">${dimsHtml}</div>` : ""}
@@ -151,7 +151,7 @@ function renderCatalog(data) {
   document.getElementById("catalog-box").innerHTML = data.services
     .map(
       (s) => `
-      <div class="card" style="background:#0f1520;">
+      <div class="card inner-card">
         <div class="rule-title">${s.name}</div>
         <div class="rule-desc" style="margin:4px 0 8px;">
           Departamento: <code>${s.department}</code> · HITL: <strong>${s.requires_hitl ? "Sim" : "Não"}</strong>

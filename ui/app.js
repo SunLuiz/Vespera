@@ -633,6 +633,11 @@
       const usdAvail = Number(ia.budget_available_usd || 0);
 
       document.getElementById('kpi-balance').textContent = `$${usdAvail.toFixed(2)}`;
+      const srcEl = document.getElementById('kpi-balance-source');
+      if (srcEl) {
+        const isSandbox = String(pass.client_id || '').includes('portal-client') || !state.apiKey;
+        srcEl.textContent = isSandbox ? 'Sandbox / dev' : 'Carteira real';
+      }
       const hlcBal = Number(hlc.balance_hlc || 0).toFixed(2);
       const artCount = (pass.bag?.delivered_artifacts || []).length;
       document.getElementById('kpi-artifacts-hint').textContent = `${artCount} entregues · ${hlcBal} HLC`;
@@ -657,6 +662,8 @@
       `;
     } else {
       const passEl = document.getElementById('passport-details');
+      const srcEl = document.getElementById('kpi-balance-source');
+      if (srcEl) srcEl.textContent = 'Offline / sem conexão';
       if (passEl) {
         passEl.className = '';
         passEl.innerHTML = `<div class="alert-box">Não foi possível carregar o passaporte agora (${escHtml(passRes.reason?.message || 'erro')}).</div>`;
